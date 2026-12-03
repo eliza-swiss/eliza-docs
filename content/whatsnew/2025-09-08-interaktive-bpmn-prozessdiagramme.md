@@ -1,4 +1,7 @@
 ---
+title: "Interaktive BPMN-Prozessdiagramme mit Klick-Details"
+emoji: "📊"
+date: "2025-09-08"
 category: "Prozesse & BPMN"
 slug: "interaktive-bpmn-prozessdiagramme"
 ---

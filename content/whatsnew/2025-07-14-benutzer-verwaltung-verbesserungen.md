@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Verbesserte Gruppenverwaltung mit Benutzervergleich"
+emoji: "🎉"
+date: "2025-07-14"
 category: "Benutzer & Sicherheit"
 slug: "benutzer-verwaltung-verbesserungen"
 ---

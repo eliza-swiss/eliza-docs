@@ -1,4 +1,7 @@
 ---
+title: "Prozesse: Ruhigere Einleitung und Aufzählungen in Input und Output"
+emoji: "📐"
+date: "2026-08-17"
 category: "Prozesse"
 slug: "prozesse-einleitung-input-output"
 ---

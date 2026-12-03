@@ -1,4 +1,7 @@
 ---
+title: "Prüfmittel: Der nächste Prüftermin schreibt sich selbst fort"
+emoji: "📏"
+date: "2026-08-11"
 category: "Prüfmittel"
 slug: "pruefmittel-termine-aus-massnahmen"
 ---

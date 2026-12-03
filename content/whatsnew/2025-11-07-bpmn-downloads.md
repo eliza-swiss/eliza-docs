@@ -1,4 +1,7 @@
 ---
+title: "BPMN-Diagramme jetzt in PDF und SVG herunterladen"
+emoji: "📥"
+date: "2025-11-07"
 category: "Prozesse & BPMN"
 slug: "bpmn-downloads"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Benachrichtigungs-Einstellungen: klarer benannt"
+emoji: "⚙️"
+date: "2026-08-11"
 category: "Dashboard"
 slug: "benachrichtigungs-einstellungen"
 ---

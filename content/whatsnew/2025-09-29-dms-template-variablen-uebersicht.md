@@ -1,4 +1,7 @@
 ---
+title: "DMS Template-Variablen Übersicht - Alle verfügbaren Felder auf einen Blick"
+emoji: "📝"
+date: "2025-09-29"
 category: "Dokumentenmanagement"
 slug: "dms-template-variablen-uebersicht"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Automatische Freigabe für Absenzen"
+emoji: "✅"
+date: "2025-12-27"
 category: "Zeiterfassung & Absenzen"
 slug: "automatische-freigabe-absenzen"
 ---

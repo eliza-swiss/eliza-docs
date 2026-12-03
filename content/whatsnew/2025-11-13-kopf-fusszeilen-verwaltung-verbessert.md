@@ -1,4 +1,7 @@
 ---
+title: "Kopf- und Fusszeilen-Verwaltung verbessert"
+emoji: "📄"
+date: "2025-11-13"
 category: "Dokumentenmanagement"
 slug: "kopf-fusszeilen-verwaltung-verbessert"
 ---

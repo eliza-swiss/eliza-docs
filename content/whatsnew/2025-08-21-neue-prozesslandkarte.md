@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Überarbeitete Prozesslandkarte mit modernem Design"
+emoji: "🗺️"
+date: "2025-08-21"
 category: "Prozesse & BPMN"
 slug: "neue-prozesslandkarte"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Prozessschritte im BPMN-Diagramm automatisch hervorheben und zentrieren"
+emoji: "🎯"
+date: "2025-09-30"
 category: "Prozesse & BPMN"
 slug: "prozessschritte-bpmn-highlighting"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "DMS Schreibschutz - Intelligentere Dokumentensicherheit"
+emoji: "🛡️"
+date: "2025-08-04"
 category: "Dokumentenmanagement"
 slug: "dms-schreibschutz-verbesserung"
 ---

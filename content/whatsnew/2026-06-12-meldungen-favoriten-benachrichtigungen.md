@@ -1,4 +1,7 @@
 ---
+title: "Meldungen: Mit dem Favoriten-Stern Benachrichtigungen abonnieren"
+emoji: "⭐"
+date: "2026-06-12"
 category: "Meldungen"
 slug: "meldungen-favoriten-benachrichtigungen"
 ---

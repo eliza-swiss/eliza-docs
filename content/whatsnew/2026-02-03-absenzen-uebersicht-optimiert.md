@@ -1,4 +1,7 @@
 ---
+title: "Verbesserte Absenzen-Übersicht"
+emoji: "🏖️"
+date: "2026-02-03"
 category: "Zeiterfassung & Absenzen"
 slug: "absenzen-uebersicht-optimiert"
 ---

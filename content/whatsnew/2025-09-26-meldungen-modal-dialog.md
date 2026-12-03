@@ -1,4 +1,7 @@
 ---
+title: "Meldungen bearbeiten - jetzt noch einfacher im Modal-Dialog"
+emoji: "📋"
+date: "2025-09-26"
 category: "Meldungen & Issue-Tracker"
 slug: "meldungen-modal-dialog"
 ---

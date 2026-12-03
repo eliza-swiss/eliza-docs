@@ -1,4 +1,7 @@
 ---
+title: "Cards: Sitzungsbezüge auf einen Blick, neueste Sitzung zuoberst"
+emoji: "🗂️"
+date: "2026-08-11"
 category: "Teams & Zusammenarbeit"
 slug: "spaces-card-sitzungsbezuege"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Verbessertes Kurserlebnis für Kursteilnehmer"
+emoji: "📚"
+date: "2025-09-01"
 category: "Tutorials & Schulung"
 slug: "tutorials-teilnehmererlebnis"
 ---

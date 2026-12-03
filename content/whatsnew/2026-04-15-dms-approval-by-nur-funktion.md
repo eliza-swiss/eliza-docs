@@ -1,4 +1,7 @@
 ---
+title: "Dokumenten-Vorlagen: Freigabe-Funktion und Benutzername getrennt"
+emoji: "📋"
+date: "2026-04-15"
 category: "Dokumentenmanagement"
 slug: "dms-approval-by-nur-funktion"
 ---

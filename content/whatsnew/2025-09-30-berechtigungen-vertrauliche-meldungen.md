@@ -1,4 +1,7 @@
 ---
+title: "Verbesserte Berechtigungen für vertrauliche Meldungen"
+emoji: "🔐"
+date: "2025-09-30"
 category: "Meldungen & Issue-Tracker"
 slug: "berechtigungen-vertrauliche-meldungen"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Verbesserter PDF-Viewer in ELIZA"
+emoji: "📄"
+date: "2025-09-30"
 category: "Benutzeroberfläche"
 slug: "pdf-viewer-update"
 ---

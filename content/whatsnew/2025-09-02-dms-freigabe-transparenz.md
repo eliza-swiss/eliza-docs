@@ -1,4 +1,7 @@
 ---
+title: "DMS Dokumentenfreigaben - Mehr Transparenz bei der Nachverfolgung"
+emoji: "🔍"
+date: "2025-09-02"
 category: "Dokumentenmanagement"
 slug: "dms-freigabe-transparenz"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Diskussion auf Inhalten"
+emoji: "💬"
+date: "2026-05-14"
 category: "Inhalte & Zusammenarbeit"
 slug: "diskussion-social-bar"
 ---

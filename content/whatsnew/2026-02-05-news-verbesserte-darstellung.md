@@ -1,4 +1,7 @@
 ---
+title: "Verbesserte Darstellung von Dokumenten in News"
+emoji: "📰"
+date: "2026-02-05"
 category: "News & Kommunikation"
 slug: "news-verbesserte-darstellung"
 ---

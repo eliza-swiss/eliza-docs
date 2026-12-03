@@ -1,4 +1,7 @@
 ---
+title: "Labels überall gleich bearbeiten"
+emoji: "🏷️"
+date: "2026-08-17"
 category: "Prozesse"
 slug: "labels-einheitliche-bearbeitung"
 ---

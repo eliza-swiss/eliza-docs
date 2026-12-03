@@ -1,4 +1,7 @@
 ---
+title: "Prozessfarben individuell anpassen"
+emoji: "🎨"
+date: "2025-10-02"
 category: "Prozesse & BPMN"
 slug: "prozessfarben-anpassen"
 ---

@@ -1,4 +1,6 @@
 ---
+title: "Verbesserte BPMN-Diagramm Bedienung 🎯"
+date: "2025-09-29"
 category: "Prozesse & BPMN"
 slug: "verbesserte-bpmn-diagramm-bedienung"
 ---

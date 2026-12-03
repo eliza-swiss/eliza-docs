@@ -1,4 +1,7 @@
 ---
+title: "BPMN-Editor: Schriftgrösse, Textausrichtung und deutsche Farbnamen"
+emoji: "✏️"
+date: "2026-02-11"
 category: "Prozesse & BPMN"
 slug: "bpmn-editor-textstil-farben"
 ---

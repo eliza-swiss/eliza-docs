@@ -1,4 +1,7 @@
 ---
+title: "Dein Gleitzeit- und Feriensaldo jetzt tagesaktuell"
+emoji: "⏱️"
+date: "2025-12-17"
 category: "Zeiterfassung & Absenzen"
 slug: "tagesaktueller-saldo"
 ---

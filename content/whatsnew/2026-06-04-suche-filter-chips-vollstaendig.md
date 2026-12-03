@@ -1,4 +1,7 @@
 ---
+title: "Schnellsuche: schneller, treffsicherer und mit vollständigen Filtern"
+emoji: "🔍"
+date: "2026-06-04"
 category: "Suche"
 slug: "suche-filter-chips-vollstaendig"
 ---

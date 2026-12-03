@@ -1,4 +1,7 @@
 ---
+title: "Automatische Revisionsnummer bei Dokumentfreigabe"
+emoji: "🔢"
+date: "2025-12-07"
 category: "Dokumentenmanagement"
 slug: "dms-automatische-revisionsnummer"
 ---

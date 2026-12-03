@@ -1,4 +1,7 @@
 ---
+title: "Kategorien-System für Inventarobjekte"
+emoji: "🏷️"
+date: "2025-08-19"
 category: "Organisation & HR"
 slug: "inventar-kategorien"
 ---

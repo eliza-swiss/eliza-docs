@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Tab-Navigation im Help-Bereich"
+emoji: "🎯"
+date: "2025-07-13"
 category: "Hilfe & Dokumentation"
 slug: "tab-navigation-help"
 ---

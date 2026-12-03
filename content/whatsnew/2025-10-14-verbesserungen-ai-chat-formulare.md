@@ -1,4 +1,7 @@
 ---
+title: "Verbesserungen für AI-Chat und Sprachnachrichten"
+emoji: "💬"
+date: "2025-10-14"
 category: "KI & AI-Assistent"
 slug: "verbesserungen-ai-chat-formulare"
 ---
