@@ -21,6 +21,7 @@ Nach diesem Kapitel kannst du:
 
 - Benutzer manuell erstellen und konfigurieren
 - Benutzerprofile bearbeiten
+- Passwörter zurücksetzen und die Passwort-Regeln erklären
 - Benutzertypen zuweisen und verstehen
 - Benutzer archivieren und reaktivieren
 - Benutzer per E-Mail einladen (Onboarding)
@@ -53,7 +54,7 @@ Das Formular ist in mehrere Abschnitte unterteilt:
 
 > **💡 Tipp:** Der Benutzername sollte einheitlich sein, z.B. immer `vorname.nachname` oder `v.nachname`.
 
-> **💡 Tipp:** Das Passwort wird automatisch generiert - du kannst es bei Bedarf ändern.
+> **💡 Tipp:** Das Passwort wird automatisch generiert - du kannst es bei Bedarf ändern. Ein eigenes Passwort muss die [Passwort-Regeln](#passwort-regeln) erfüllen.
 
 #### Bemerkung zum Benutzer
 
@@ -257,21 +258,57 @@ Die Detailseite ist in mehrere Abschnitte unterteilt:
 
 ### Passwort zurücksetzen
 
-**Als Administrator ein neues Passwort setzen:**
+**Link per E-Mail senden (empfohlen):**
 
 1. Öffne die Benutzer-Detailseite
-2. Scrolle zum Abschnitt **"Passwort"**
-3. Klicke auf **[Passwort ändern]**
-4. Gib das neue Passwort zweimal ein
-5. Klicke auf **[Speichern]**
+2. Klicke auf **Passwort zurücksetzen**
+3. Die Person erhält eine E-Mail mit einem Link und wählt selbst ein neues Passwort
 
-**Passwort-Reset-Link senden:**
+Dafür muss beim Benutzer eine E-Mail-Adresse hinterlegt sein. Der Link ist 14 Tage gültig.
+
+**Passwort selbst setzen (ohne E-Mail):**
 
 1. Öffne die Benutzer-Detailseite
-2. Klicke auf **[Passwort-Reset-Link senden]**
-3. Der Benutzer erhält eine E-Mail mit einem Link zum Zurücksetzen
+2. Klicke auf **Passwort setzen**
+3. Gib das neue Passwort zweimal ein. Die Liste **Passwort-Anforderungen** zeigt, was noch fehlt
+4. Klicke auf **Passwort setzen** und bestätige die Rückfrage
 
-> **💡 Tipp:** Passwort-Reset-Links sind sicherer als manuelle Passwort-Vergabe.
+ELIZA protokolliert, wer das Passwort gesetzt hat.
+
+> **💡 Tipp:** Der Link per E-Mail ist sicherer: Nur die Person selbst kennt dann ihr Passwort.
+
+## Passwort-Regeln
+
+Jedes neue Passwort muss diese Regeln erfüllen:
+
+- Mindestens **12 Zeichen** lang
+- Mindestens eine Ziffer
+- Mindestens ein Grossbuchstabe
+- Mindestens ein Sonderzeichen, zum Beispiel `!`, `-` oder `?`
+- Nicht zu ähnlich wie Name, Benutzername oder E-Mail-Adresse
+- Kein häufig verwendetes Passwort
+
+Die Regeln gelten beim Erstellen eines Benutzers, beim Ändern und beim Zurücksetzen. Für deine Installation kann eine andere Mindestlänge eingestellt sein. Massgebend ist die Liste, die ELIZA beim Eingeben anzeigt.
+
+### Eigenes Passwort ändern
+
+1. Öffne dein Benutzerprofil
+2. Klicke auf **Mein Passwort ändern**
+3. Gib dein bisheriges Passwort und zweimal das neue Passwort ein
+4. Klicke auf **Passwort ändern**
+
+Hast du dein Passwort vergessen, klicke auf der Anmeldeseite auf **Passwort oder Benutzername vergessen?**.
+
+### Hinweis «Passwort erneuern» nach der Anmeldung
+
+Ein älteres Passwort, das die heutigen Regeln nicht erfüllt, funktioniert weiterhin. ELIZA zeigt dir nach der Anmeldung aber die Seite **Passwort erneuern**:
+
+- **Passwort jetzt ändern**: Du wählst gleich ein neues Passwort
+- **Später**: Du gehst weiter zu deiner Seite
+
+Der Hinweis erscheint einmal pro Anmeldung, bis du ein neues Passwort gewählt hast. Mit der [Zwei-Faktor-Anmeldung]({{< ref "14-zwei-faktor-anmeldung" >}}) gibst du zuerst den Code ein, danach folgt der Hinweis.
+
+Meldest du dich mit einem Passkey oder über Microsoft, Google oder eine andere zentrale Anmeldung an, erscheint der Hinweis nicht.
 
 ## Benutzertypen zuweisen
 
@@ -689,7 +726,11 @@ Ja, aber informiere den Benutzer - sein Login ändert sich!
 
 ### Wie setze ich ein vergessenes Passwort zurück?
 
-Nutze die Passwort-Reset-Funktion in der Benutzer-Detailseite oder schicke einen Reset-Link per E-Mail.
+Klicke auf der Benutzer-Detailseite auf **Passwort zurücksetzen**. Die Person erhält einen Link per E-Mail. Ohne E-Mail-Adresse setzt du das Passwort mit **Passwort setzen** selbst.
+
+### Warum erscheint nach der Anmeldung «Passwort erneuern»?
+
+Das Passwort der Person stammt aus der Zeit vor den heutigen Regeln, oft ist es kürzer als 12 Zeichen. Sie kann es gleich ändern oder mit **Später** weiterarbeiten. Das Konto ist nicht gesperrt.
 
 ### Warum kann sich ein Benutzer nicht anmelden?
 

@@ -50,6 +50,7 @@ Detaillierte Anleitungen für die tägliche Arbeit mit Benutzern in ELIZA.
 **Inhalte:**
 - Benutzer manuell erstellen
 - Benutzerprofile bearbeiten
+- Passwort zurücksetzen und Passwort-Regeln
 - Benutzertypen zuweisen (Aktiv, Lesen, Berater:in)
 - Benutzer archivieren und reaktivieren
 - Avatare und Profile verwalten
@@ -281,6 +282,23 @@ Lerne die Werkzeugleiste kennen und erfahre, wie du Links, Tabellen, Bilder und 
 
 ---
 
+### [14. Zwei-Faktor-Anmeldung](zwei-faktor-anmeldung/)
+
+**Dein Konto mit einem zweiten Faktor schützen**
+
+Richte eine Authenticator-App oder den Code per E-Mail ein, bewahre deine Wiederherstellungscodes auf und erfahre, wie die Administration die Pflicht festlegt und bei Verlust zurücksetzt.
+
+**Inhalte:**
+- Authenticator-App, Code per E-Mail und Wiederherstellungscodes
+- Anmelden mit zweitem Faktor
+- Faktoren ändern und entfernen
+- Pflicht, Übergangsfrist und Zurücksetzen für die Administration
+
+**Zielgruppe:** Alle Benutzer, Administratoren
+**Lesezeit:** ~10 Minuten
+
+---
+
 ## Zielgruppen
 
 ### 🔧 Administratoren (Superuser)
@@ -341,6 +359,7 @@ Um die Benutzerverwaltung zu nutzen, benötigst du:
 7. **Allgemeine Einstellungen konfigurieren** → Kapitel 7, vollständige Anleitung
 8. **Entra ID Synchronisation einrichten** → Kapitel 8, vollständige Anleitung
 9. **Formatierte Texte bearbeiten** → Kapitel 13, Texteditor
+10. **Zwei-Faktor-Anmeldung einrichten** → Kapitel 14
 
 ## Feedback und Verbesserungen
 
@@ -351,11 +370,12 @@ Dieses Handbuch wird kontinuierlich verbessert. Wenn du Fehler findest, Fragen h
 
 ## Letzte Aktualisierung
 
-**Version**: 2026.09.27
+**Version**: 2026.12.02
 **Autor**: ELIZA Documentation Team
 
 **Änderungen:**
 
+- Kapitel 14 hinzugefügt: Zwei-Faktor-Anmeldung (Authenticator-App, Code per E-Mail, Wiederherstellungscodes, Administration)
 - Kapitel 13 hinzugefügt: Texteditor als einheitlicher Standard mit automatischem Ersatzeditor
 - Kapitel 8 hinzugefügt: Microsoft Entra ID Synchronisation (Azure AD Integration)
 - Kapitel 7 hinzugefügt: Allgemeine Einstellungen (Region, Währung, Sprachen, UI-Konfigurationen)
