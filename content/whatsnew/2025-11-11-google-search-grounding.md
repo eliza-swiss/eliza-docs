@@ -1,4 +1,7 @@
 ---
+title: "Google Search Grounding – Der AI-Assistent mit aktuellem Wissen aus dem Web"
+emoji: "🔍"
+date: "2025-11-11"
 category: "KI & AI-Assistent"
 slug: "google-search-grounding"
 ---

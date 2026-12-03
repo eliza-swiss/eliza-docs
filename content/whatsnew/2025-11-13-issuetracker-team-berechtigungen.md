@@ -1,4 +1,7 @@
 ---
+title: "Verbesserte Team-Berechtigungen im Issue-Tracker"
+emoji: "🔐"
+date: "2025-11-13"
 category: "Meldungen & Issue-Tracker"
 slug: "issuetracker-team-berechtigungen"
 ---

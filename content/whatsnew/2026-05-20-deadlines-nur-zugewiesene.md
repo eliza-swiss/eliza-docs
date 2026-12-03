@@ -1,4 +1,7 @@
 ---
+title: "Fristen-Übersicht zeigt nur noch deine Aufgaben"
+emoji: "🎯"
+date: "2026-05-20"
 category: "Dashboard"
 slug: "deadlines-nur-zugewiesene"
 ---

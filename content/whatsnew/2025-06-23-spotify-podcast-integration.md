@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Spotify Podcasts direkt in ELIZA einbetten"
+emoji: "🎧"
+date: "2025-06-23"
 category: "KI & AI-Assistent"
 slug: "spotify-podcast-integration"
 ---

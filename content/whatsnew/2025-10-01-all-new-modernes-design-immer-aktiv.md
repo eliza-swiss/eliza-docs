@@ -1,4 +1,7 @@
 ---
+title: "Neues Design für ELIZA"
+emoji: "✨"
+date: "2025-10-01"
 category: "Benutzeroberfläche"
 slug: "all-new-modernes-design-immer-aktiv"
 ---

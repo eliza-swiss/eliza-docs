@@ -1,4 +1,7 @@
 ---
+title: "Prozesslandkarte: Klickbare Bereiche direkt in ELIZA zeichnen"
+emoji: "🗺️"
+date: "2026-07-02"
 category: "Prozesse"
 slug: "prozesse-clickmap-editor"
 ---

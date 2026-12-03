@@ -1,4 +1,7 @@
 ---
+title: "Verbesserte Saldenanzeige in der Zeiterfassung"
+emoji: "⏰"
+date: "2026-01-10"
 category: "Zeiterfassung & Absenzen"
 slug: "zeiterfassung-salden-verbesserungen"
 ---

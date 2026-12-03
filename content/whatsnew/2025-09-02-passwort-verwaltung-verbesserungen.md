@@ -1,4 +1,7 @@
 ---
+title: "Verbesserte Passwort-Verwaltung für mehr Sicherheit"
+emoji: "🔐"
+date: "2025-09-02"
 category: "Benutzer & Sicherheit"
 slug: "passwort-verwaltung-verbesserungen"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Word-Vorlagen im Handumdrehen erstellen"
+emoji: "✨"
+date: "2025-12-06"
 category: "Prozesse & BPMN"
 slug: "word-template-wizard"
 ---

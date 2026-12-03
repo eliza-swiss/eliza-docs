@@ -1,4 +1,7 @@
 ---
+title: "Neue Meldungs-Statistik für deinen Meldekreis"
+emoji: "📊"
+date: "2025-09-11"
 category: "Meldungen & Issue-Tracker"
 slug: "issues-vollstaendige-statistik"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Geburtstage und Dienstjubiläen für Vorgesetzte und HR-Admins"
+emoji: "🎂"
+date: "2026-02-09"
 category: "Organisation & HR"
 slug: "geburtstage-dienstjubilaeen-vorgesetzte"
 ---

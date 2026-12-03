@@ -1,4 +1,7 @@
 ---
+title: "Benachrichtigungen bei Cards: Mehr Kontrolle, weniger Unterbrechungen"
+emoji: "📧"
+date: "2025-09-02"
 category: "Teams & Zusammenarbeit"
 slug: "teams-benachrichtigungen-optimiert"
 ---

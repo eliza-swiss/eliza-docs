@@ -1,4 +1,7 @@
 ---
+title: "Hilfsdokumente in Prozessschritten jetzt direkt ansehen"
+emoji: "📄"
+date: "2025-10-13"
 category: "Prozesse & BPMN"
 slug: "prozessschritte-hilfsdokumente-modal"
 ---

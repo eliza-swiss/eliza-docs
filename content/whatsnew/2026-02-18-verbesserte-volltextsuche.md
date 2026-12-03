@@ -1,4 +1,7 @@
 ---
+title: "Verbesserte Volltextsuche - Teilbegriffe werden jetzt gefunden"
+emoji: "🔍"
+date: "2026-02-18"
 category: "Benutzeroberfläche"
 slug: "verbesserte-volltextsuche"
 ---

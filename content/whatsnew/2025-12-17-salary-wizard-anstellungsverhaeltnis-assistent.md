@@ -1,4 +1,7 @@
 ---
+title: "Neuer Salary-Wizard: Anstellungsverhältnisse einfach erstellen"
+emoji: "🧙‍♂️"
+date: "2025-12-17"
 category: "Organisation & HR"
 slug: "salary-wizard-anstellungsverhaeltnis-assistent"
 ---

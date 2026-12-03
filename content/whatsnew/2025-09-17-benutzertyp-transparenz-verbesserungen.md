@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Transparente Benutzertyp-Erklärungen in der Benutzerverwaltung"
+emoji: "🔍"
+date: "2025-09-17"
 category: "Benutzer & Sicherheit"
 slug: "benutzertyp-transparenz-verbesserungen"
 ---

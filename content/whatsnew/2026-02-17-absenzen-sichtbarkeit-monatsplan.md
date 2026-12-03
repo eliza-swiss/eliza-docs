@@ -1,4 +1,7 @@
 ---
+title: "Absenzen-Sichtbarkeit: Mehr Kontrolle im Monatsplan"
+emoji: "🔒"
+date: "2026-02-17"
 category: "Zeiterfassung & Absenzen"
 slug: "absenzen-sichtbarkeit-monatsplan"
 ---

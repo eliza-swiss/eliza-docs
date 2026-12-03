@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Endless Scroll für What's New"
+emoji: "🚀"
+date: "2025-07-03"
 category: "Dashboard"
 slug: "endless-scroll-implementation"
 ---

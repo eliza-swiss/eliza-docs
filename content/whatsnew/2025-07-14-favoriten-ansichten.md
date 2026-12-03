@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Favoriten in Karten- oder Tabellenansicht"
+emoji: "🎉"
+date: "2025-07-14"
 category: "Dashboard"
 slug: "favoriten-ansichten"
 ---

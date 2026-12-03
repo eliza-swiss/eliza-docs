@@ -1,4 +1,7 @@
 ---
+title: "Zeiterfassung - Konfigurierbarer Bearbeitungszeitraum"
+emoji: "⏰"
+date: "2025-12-17"
 category: "Zeiterfassung & Absenzen"
 slug: "timetracker-bearbeitungszeitraum"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Prozesse: Diagramm-Position in Detailansicht jetzt flexibel anpassbar"
+emoji: "⚙️"
+date: "2025-10-09"
 category: "Prozesse & BPMN"
 slug: "prozesse-diagramm-position-konfigurierbar"
 ---

@@ -1,4 +1,7 @@
 ---
+title: "Hilfe-Sichtbarkeit pro Installation konfigurierbar"
+emoji: "🔒"
+date: "2026-03-19"
 category: "Hilfe & Support"
 slug: "hilfe-sichtbarkeit"
 ---

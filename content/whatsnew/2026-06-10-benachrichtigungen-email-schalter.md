@@ -1,4 +1,7 @@
 ---
+title: "Benachrichtigungen: E-Mail-Versand selbst steuern"
+emoji: "📬"
+date: "2026-06-10"
 category: "Dashboard"
 slug: "benachrichtigungen-email-schalter"
 ---

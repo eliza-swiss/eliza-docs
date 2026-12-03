@@ -1,4 +1,7 @@
 ---
+title: "Komplett neue Navigation: Desktop, Mini und Mobile"
+emoji: "🧭"
+date: "2025-10-10"
 category: "Benutzeroberfläche"
 slug: "neue-navigation-desktop-mini-mobile"
 ---

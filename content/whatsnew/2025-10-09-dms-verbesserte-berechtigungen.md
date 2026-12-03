@@ -1,4 +1,7 @@
 ---
+title: "DMS: Intelligentere Berechtigungen für Prüfer und Freigeber"
+emoji: "🔐"
+date: "2025-10-09"
 category: "Dokumentenmanagement"
 slug: "dms-verbesserte-berechtigungen"
 ---

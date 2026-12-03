@@ -1,4 +1,7 @@
 ---
+title: "Neue Formular-Ordner Übersicht"
+emoji: "📂"
+date: "2026-01-26"
 category: "Dokumentenmanagement"
 slug: "formular-ordner-uebersicht"
 ---

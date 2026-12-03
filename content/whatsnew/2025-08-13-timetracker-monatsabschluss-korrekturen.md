@@ -1,4 +1,7 @@
 ---
+title: "Monatsabschluss Korrekturen - Präzise und übersichtlich"
+emoji: "⏰"
+date: "2025-08-13"
 category: "Zeiterfassung & Absenzen"
 slug: "timetracker-monatsabschluss-korrekturen"
 ---

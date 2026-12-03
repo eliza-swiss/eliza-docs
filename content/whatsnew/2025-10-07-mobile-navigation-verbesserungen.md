@@ -1,4 +1,7 @@
 ---
+title: "Neue Mobile Navigation: Schneller und übersichtlicher unterwegs"
+emoji: "📱"
+date: "2025-10-07"
 category: "Benutzeroberfläche"
 slug: "mobile-navigation-verbesserungen"
 ---

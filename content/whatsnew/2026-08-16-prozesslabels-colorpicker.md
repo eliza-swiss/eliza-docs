@@ -1,4 +1,7 @@
 ---
+title: "Prozesslabels: Farben auf einen Blick auswählen"
+emoji: "🎨"
+date: "2026-08-16"
 category: "Prozesse"
 slug: "prozesslabels-colorpicker"
 ---

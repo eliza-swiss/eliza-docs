@@ -1,4 +1,7 @@
 ---
+title: "Benutzerzuordnungen verwalten - Sicher und übersichtlich"
+emoji: "👤"
+date: "2025-08-06"
 category: "Benutzer & Sicherheit"
 slug: "benutzerzuordnungen-verwalten"
 ---

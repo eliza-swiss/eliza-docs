@@ -1,4 +1,7 @@
 ---
+title: "Benachrichtigungen: nur noch, was dich betrifft"
+emoji: "🧹"
+date: "2026-08-11"
 category: "Dashboard"
 slug: "benachrichtigungen-nur-relevantes"
 ---

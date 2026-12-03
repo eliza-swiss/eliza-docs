@@ -1,4 +1,7 @@
 ---
+title: "IKS-Berechtigungen neu organisiert"
+emoji: "🔐"
+date: "2025-10-29"
 category: "Benutzer & Sicherheit"
 slug: "iks-berechtigungen-optimiert"
 ---

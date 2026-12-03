@@ -1,4 +1,7 @@
 ---
+title: "Mitgeltende Dokumente in Tutorial-Abschnitten"
+emoji: "📖"
+date: "2025-09-16"
 category: "Prozesse & BPMN"
 slug: "mitgeltende-dokumente-tutorials"
 ---

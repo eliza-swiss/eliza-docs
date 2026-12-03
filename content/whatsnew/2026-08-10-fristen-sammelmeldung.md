@@ -1,4 +1,7 @@
 ---
+title: "Fristen: Eine Meldung statt vieler Einzelmeldungen"
+emoji: "🗓️"
+date: "2026-08-10"
 category: "Dashboard"
 slug: "fristen-sammelmeldung"
 ---

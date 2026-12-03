@@ -1,4 +1,7 @@
 ---
+title: "Neue Funktion: Passkey Onboarding mit QR-Code"
+emoji: "🔐"
+date: "2025-09-11"
 category: "Benutzer & Sicherheit"
 slug: "passkey-onboarding"
 ---

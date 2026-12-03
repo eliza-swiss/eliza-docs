@@ -1,4 +1,7 @@
 ---
+title: "Dokumente erneut freigeben - Jetzt noch einfacher und intelligenter"
+emoji: "📋"
+date: "2025-08-13"
 category: "Dokumentenmanagement"
 slug: "dokumente-erneut-freigeben-verbessert"
 ---

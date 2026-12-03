@@ -1,4 +1,7 @@
 ---
+title: "Stream Events - Neue Teilnehmerverwaltung und Kategorien"
+emoji: "🎉"
+date: "2025-07-29"
 category: "News & Kommunikation"
 slug: "stream-events-verbesserungen"
 ---

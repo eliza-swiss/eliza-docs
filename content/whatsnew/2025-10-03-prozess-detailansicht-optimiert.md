@@ -1,4 +1,7 @@
 ---
+title: "Optimierte Prozess-Detailansicht: BPMN-Diagramme noch prominenter"
+emoji: "📊"
+date: "2025-10-03"
 category: "Prozesse & BPMN"
 slug: "prozess-detailansicht-optimiert"
 ---

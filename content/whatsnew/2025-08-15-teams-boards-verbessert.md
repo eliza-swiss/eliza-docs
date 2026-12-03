@@ -1,4 +1,7 @@
 ---
+title: "Teams-Boards intelligenter kopieren und verwalten"
+emoji: "📋"
+date: "2025-08-15"
 category: "Teams & Zusammenarbeit"
 slug: "teams-boards-verbessert"
 ---

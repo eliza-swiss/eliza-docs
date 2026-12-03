@@ -1,4 +1,7 @@
 ---
+title: "Erweiterte Schnittstellen für deine ELIZA-Integrationen"
+emoji: "🔗"
+date: "2026-01-16"
 category: "API & Integrationen"
 slug: "rest-api-erweiterung"
 ---
