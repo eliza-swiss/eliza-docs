@@ -62,7 +62,6 @@ Wenn du die Feiertage verwaltest, öffne **Zeiterfassung → Einstellungen → �
 - **Verträge.** Filtere zum Beispiel nach Verträgen, die in den nächsten 90 Tagen enden. Du kannst die gefilterte Ansicht als Link teilen oder die Treffer nach Excel exportieren.
 - **Formulare.** Aktiviere bei «Mehrzeiliger Text» die Option «Formatierung erlauben». Wer einen Ereignisbericht ausfüllt, kann die einzelnen Schritte nummerieren, wichtige Stellen hervorheben und Links einfügen. Die Formatierung bleibt in der Auswertung sowie in Word und PDF erhalten.
 - **Meldungen.** Die Statistik eines Meldekreises berücksichtigt die eigenen Status deines Teams. Im Diagramm stehen sie in derselben Reihenfolge wie auf dem Board.
-- **ELIZA Mobile.** Ist die App bei euch freigeschaltet, kannst du unter «Meine Meldungen» den Verlauf lesen, antworten und mit der passenden Berechtigung den Status ändern. Handbücher und Artikel im Bereich «Wissen» laden schneller.
 - **Hilfe.** Unter «Was gibt’s Neues» findest du Beiträge über die Suche oder den Bereichsfilter. Ein blauer Streifen markiert ungelesene Beiträge. Mit «Ungelesen» zeigst du gezielt diese Beiträge an.
 
 ## REST API
