@@ -1,25 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" width="900" height="465" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" role="img" aria-labelledby="title desc" font-family="Roboto, Arial, sans-serif">
 <title id="title">Ein Formular auf Französisch ausfüllen</title>
-<desc id="desc">Die Sprachwahl oben rechts übersetzt die Fragen und die Auswahl. Das Original ist weiterhin abrufbar.</desc>
-<rect x="0" y="0" width="600" height="310" rx="0" fill="#eef3f7" stroke="none"/>
-<rect x="0" y="0" width="600" height="42" rx="0" fill="#344653" stroke="none"/>
-<text x="22" y="28" font-size="18" font-weight="600" fill="#fff" text-anchor="start">Formulare  ›  Rückmeldung</text>
-<text x="578" y="27" font-size="15" font-weight="400" fill="#e1edf5" text-anchor="end">Schematische Ansicht</text>
-<rect x="14" y="56" width="572" height="240" rx="10" fill="#fff" stroke="#dce5ed"/>
-<rect x="478" y="67" width="42" height="42" rx="9" fill="#e7f3ff" stroke="#5ca5db"/>
-<path transform="translate(485 74) scale(1.1666666666666667)" fill-rule="evenodd" fill="#0969ae" d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17A15.7 15.7 0 019 11.35 15.7 15.7 0 016.69 8h-2a17.6 17.6 0 002.98 4.56l-5.1 5.06L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17z"/>
-<path transform="translate(541 77) scale(1)" fill-rule="evenodd" fill="#516777" d="M18.3 5.7L17 4.4l-5 5-5-5-1.4 1.4 5 5-5 5L7 17.2l5-5 5 5 1.4-1.4-5-5z"/>
-<text x="34" y="94" font-size="23" font-weight="700" fill="#233341" text-anchor="start">Évaluation de la formation</text>
-<text x="34" y="133" font-size="17" font-weight="400" fill="#516777" text-anchor="start">Automatisch übersetzt aus Deutsch</text>
-<text x="316" y="133" font-size="17" font-weight="400" fill="#516777" text-anchor="start">·</text>
-<text x="331" y="133" font-size="17" font-weight="600" fill="#0969ae" text-anchor="start">Original anzeigen</text>
-<path d="M34 154H566" stroke="#dce5ed"/>
-<text x="34" y="190" font-size="20" font-weight="600" fill="#233341" text-anchor="start">La formation était-elle utile ?</text>
-<circle cx="47" cy="224" r="11" fill="#0969ae"/>
-<circle cx="47" cy="224" r="8.5" fill="#fff"/>
-<circle cx="47" cy="224" r="5.5" fill="#0969ae"/>
-<text x="72" y="231" font-size="19" font-weight="400" fill="#233341" text-anchor="start">Oui, tout à fait</text>
-<circle cx="47" cy="263" r="11" fill="#718697"/>
-<circle cx="47" cy="263" r="9" fill="#fff"/>
-<text x="72" y="270" font-size="19" font-weight="400" fill="#233341" text-anchor="start">En partie</text>
+<desc id="desc">Die Übersetzung umfasst Fragen und Antwortmöglichkeiten. Über Original anzeigen siehst du die deutsche Fassung.</desc>
+<defs>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity=".16"/></filter>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff9800"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="416" rx="0" fill="#f5f5f5" stroke="none"/>
+<rect x="0" y="0" width="800" height="68" rx="0" fill="#424242" stroke="none"/>
+<text x="24" y="28" font-size="20" font-weight="500" fill="#fff" text-anchor="start">Formulare</text>
+<text x="24" y="54" font-size="16" font-weight="400" fill="#eee" text-anchor="start">Weiterbildung  /  Kursbewertung</text>
+<text x="776" y="28" font-size="14" font-weight="400" fill="#ddd" text-anchor="end">Schematische Ansicht</text>
+<g filter="url(#sh)"><rect x="18" y="84" width="764" height="314" rx="10" fill="#fff" stroke="none"/></g>
+<text x="44" y="133" font-size="25" font-weight="400" fill="#212121" text-anchor="start">Évaluation de la formation</text>
+<circle cx="695" cy="124" r="21" fill="#e3f2fd"/>
+<path transform="translate(682 111) scale(1.0833)" fill-rule="evenodd" fill="#0277bd" d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17A15.7 15.7 0 019 11.35 15.7 15.7 0 016.69 8h-2a17.6 17.6 0 002.98 4.56l-5.1 5.06L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17z"/>
+<path transform="translate(731 112) scale(1)" fill-rule="evenodd" fill="#616161" d="M18.3 5.7L17 4.4l-5 5-5-5-1.4 1.4 5 5-5 5L7 17.2l5-5 5 5 1.4-1.4-5-5z"/>
+<text x="44" y="203" font-size="16" font-weight="400" fill="#616161" text-anchor="start">Automatisch übersetzt aus Deutsch</text>
+<text x="316" y="203" font-size="17" font-weight="400" fill="#616161" text-anchor="start">·</text>
+<text x="333" y="203" font-size="17" font-weight="500" fill="#0277bd" text-anchor="start">Original anzeigen</text>
+<rect x="528" y="164" width="228" height="66" rx="8" fill="#fff3e0" stroke="#ff9800"/>
+<text x="545" y="190" font-size="18" font-weight="600" fill="#373737" text-anchor="start">Zurück zum Original</text>
+<text x="545" y="214" font-size="17" font-weight="400" fill="#616161" text-anchor="start">Lies die deutsche Frage.</text>
+<path d="M528 197L480 197" stroke="#ff9800" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M44 246H756" stroke="#e0e0e0"/>
+<text x="44" y="286" font-size="21" font-weight="500" fill="#212121" text-anchor="start">La formation était-elle utile ?</text>
+<circle cx="56" cy="323" r="11" fill="#0277bd"/>
+<circle cx="56" cy="323" r="8.5" fill="#fff"/>
+<circle cx="56" cy="323" r="5.5" fill="#0277bd"/>
+<text x="82" y="330" font-size="19" font-weight="400" fill="#212121" text-anchor="start">Oui, tout à fait</text>
+<circle cx="56" cy="364" r="11" fill="#888"/>
+<circle cx="56" cy="364" r="9" fill="#fff"/>
+<text x="82" y="371" font-size="19" font-weight="400" fill="#212121" text-anchor="start">En partie</text>
 </svg>
