@@ -1,5 +1,6 @@
 ---
-title: "🚀 Dezember-Update"
+title: "Dezember-Update"
+emoji: "🚀"
 date: "2026-12-19"
 publishDate: "2026-12-17"
 category: "Sammel-Updates"
