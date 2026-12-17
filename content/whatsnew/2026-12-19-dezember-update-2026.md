@@ -4,13 +4,13 @@ emoji: "🚀"
 date: "2026-12-19"
 publishDate: "2026-12-17"
 category: "Sammel-Updates"
-modules: ["core", "dashboard", "timetracker", "organisation", "dms", "contracts", "forms", "issues", "help", "api"]
+modules: ["core", "dashboard", "timetracker", "organisation", "dms", "contracts", "streams", "forms", "issues", "help", "api"]
 slug: "dezember-update-2026"
 ---
 
 
 
-Die neue Navigation trennt offene Aufgaben von Mitteilungen. Auf einer Dokumentseite siehst du sofort, ob du unterschreiben musst. Du kannst deine Anmeldung mit einem zweiten Faktor schützen. Und wenn dein Betrieb mehrere Standorte hat, berücksichtigt die Zeiterfassung die Feiertage am jeweiligen Arbeitsort.
+Die neue Navigation trennt offene Aufgaben von Mitteilungen. Auf einer Dokumentseite siehst du sofort, ob du unterschreiben musst. Neu kannst du News und Formulare in deiner Sprache lesen. Ausserdem bringt das Update die Zwei-Faktor-Anmeldung und regionale Feiertagskalender.
 
 ## Wo finde ich meine Aufgaben?
 
@@ -19,6 +19,16 @@ Die neue Navigation trennt offene Aufgaben von Mitteilungen. Auf einer Dokuments
 Auch die eingeklappte Seitenleiste zeigt unter jedem Symbol einen kurzen Namen. Der Klickpfad steht direkt über dem Inhalt. In der **Schnellsuche** wählst du links einen Bereich wie «Dokumente» und siehst rechts die passenden Treffer.
 
 **Tipp:** Unter «Darstellung» in deinem Profil wählst du die Farben für deine Ansicht. Deine Wahl gilt nur für dich.
+
+## Wie lese ich News und Formulare in meiner Sprache?
+
+Dein Team veröffentlicht eine News auf Deutsch und du möchtest sie auf Französisch lesen? Öffne die News, klicke auf das Sprachsymbol **«Übersetzen»** und wähle «Französisch». ELIZA übersetzt Titel und Text. Mit **«Original anzeigen»** wechselst du zurück.
+
+Beim Ausfüllen eines **Formulars** wählst du die Sprache oben rechts über «Sprache des Formulars». ELIZA übersetzt die Fragen, Hilfetexte und Antwortmöglichkeiten. Was du selbst eingibst, speichert ELIZA so, wie du es geschrieben hast.
+
+Die Übersetzung wird mit KI erstellt. Massgeblich bleibt das Original. Welche Sprachen du wählen kannst, hängt von den Einstellungen deiner Organisation ab.
+
+**Für die Einrichtung** braucht es ein aktives KI-Modell. Unter «Inhaltsübersetzung» in den ELIZA Einstellungen lassen sich News und Formulare getrennt freischalten. In der einzelnen Formularvorlage kannst du die Sprachwahl mit «Übersetzung beim Ausfüllen anbieten» ausschalten.
 
 ## Was ändert sich bei der Anmeldung?
 
