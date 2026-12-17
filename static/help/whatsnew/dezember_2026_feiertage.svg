@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 316" width="900" height="474" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Feiertage nach Standort filtern</title>
+<desc id="desc">Der Neujahrstag gilt für alle, der fiktive Betriebsfeiertag nur für den Standort Bern.</desc>
+<rect x="0" y="0" width="600" height="316" rx="0" fill="#eef3f7" stroke="none"/>
+<rect x="0" y="0" width="600" height="42" rx="0" fill="#344653" stroke="none"/>
+<text x="22" y="28" font-size="18" font-weight="600" fill="#fff" text-anchor="start">Zeiterfassung  ›  Öffentliche Feiertage</text>
+<text x="578" y="27" font-size="15" font-weight="400" fill="#e1edf5" text-anchor="end">Schematische Ansicht</text>
+<rect x="14" y="56" width="572" height="246" rx="10" fill="#fff" stroke="#dce5ed"/>
+<rect x="34" y="73" width="244" height="43" rx="7" fill="#fff" stroke="#aec1d2"/>
+<path transform="translate(47 83) scale(1)" fill-rule="evenodd" fill="#0969ae" d="M7 2v2h10V2h2v2h1a2 2 0 012 2v14a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h1V2zm13 8H4v10h16zM6 12h5v5H6z"/>
+<text x="84" y="101" font-size="18" font-weight="600" fill="#0969ae" text-anchor="start">Feiertagskalender</text>
+<rect x="296" y="73" width="270" height="43" rx="7" fill="#208452" stroke="none"/>
+<path transform="translate(309 82) scale(1)" fill-rule="evenodd" fill="#fff" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>
+<text x="342" y="101" font-size="18" font-weight="600" fill="#fff" text-anchor="start">Öffentlicher Feiertag</text>
+<rect x="34" y="136" width="532" height="44" rx="9" fill="#edf2f6" stroke="none"/>
+<rect x="38" y="140" width="84" height="36" rx="6" fill="#0969ae" stroke="none"/>
+<text x="80" y="164" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Alle</text>
+<text x="177" y="164" font-size="18" font-weight="600" fill="#516777" text-anchor="middle">Für alle</text>
+<text x="307" y="164" font-size="18" font-weight="600" fill="#516777" text-anchor="middle">Standort Bern</text>
+<text x="474" y="164" font-size="18" font-weight="600" fill="#516777" text-anchor="middle">Standort Luzern</text>
+<text x="36" y="211" font-size="17" font-weight="600" fill="#516777" text-anchor="start">Datum</text>
+<text x="191" y="211" font-size="17" font-weight="600" fill="#516777" text-anchor="start">Feiertag</text>
+<text x="422" y="211" font-size="17" font-weight="600" fill="#516777" text-anchor="start">Gilt für</text>
+<path d="M34 221H566" stroke="#dce5ed"/>
+<text x="36" y="247" font-size="18" font-weight="400" fill="#233341" text-anchor="start">01.01.2027</text>
+<text x="191" y="247" font-size="18" font-weight="400" fill="#0969ae" text-anchor="start">Neujahr</text>
+<text x="422" y="247" font-size="18" font-weight="400" fill="#233341" text-anchor="start">alle</text>
+<path d="M34 258H566" stroke="#dce5ed"/>
+<text x="36" y="285" font-size="18" font-weight="400" fill="#233341" text-anchor="start">08.01.2027</text>
+<text x="191" y="285" font-size="18" font-weight="400" fill="#0969ae" text-anchor="start">Betriebsfeiertag</text>
+<text x="422" y="285" font-size="18" font-weight="400" fill="#233341" text-anchor="start">Standort Bern</text>
+</svg>

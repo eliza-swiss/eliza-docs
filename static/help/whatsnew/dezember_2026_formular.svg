@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" width="900" height="465" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Ein Formular auf Französisch ausfüllen</title>
+<desc id="desc">Die Sprachwahl oben rechts übersetzt die Fragen und die Auswahl. Das Original ist weiterhin abrufbar.</desc>
+<rect x="0" y="0" width="600" height="310" rx="0" fill="#eef3f7" stroke="none"/>
+<rect x="0" y="0" width="600" height="42" rx="0" fill="#344653" stroke="none"/>
+<text x="22" y="28" font-size="18" font-weight="600" fill="#fff" text-anchor="start">Formulare  ›  Rückmeldung</text>
+<text x="578" y="27" font-size="15" font-weight="400" fill="#e1edf5" text-anchor="end">Schematische Ansicht</text>
+<rect x="14" y="56" width="572" height="240" rx="10" fill="#fff" stroke="#dce5ed"/>
+<rect x="478" y="67" width="42" height="42" rx="9" fill="#e7f3ff" stroke="#5ca5db"/>
+<path transform="translate(485 74) scale(1.1666666666666667)" fill-rule="evenodd" fill="#0969ae" d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17A15.7 15.7 0 019 11.35 15.7 15.7 0 016.69 8h-2a17.6 17.6 0 002.98 4.56l-5.1 5.06L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17z"/>
+<path transform="translate(541 77) scale(1)" fill-rule="evenodd" fill="#516777" d="M18.3 5.7L17 4.4l-5 5-5-5-1.4 1.4 5 5-5 5L7 17.2l5-5 5 5 1.4-1.4-5-5z"/>
+<text x="34" y="94" font-size="23" font-weight="700" fill="#233341" text-anchor="start">Évaluation de la formation</text>
+<text x="34" y="133" font-size="17" font-weight="400" fill="#516777" text-anchor="start">Automatisch übersetzt aus Deutsch</text>
+<text x="316" y="133" font-size="17" font-weight="400" fill="#516777" text-anchor="start">·</text>
+<text x="331" y="133" font-size="17" font-weight="600" fill="#0969ae" text-anchor="start">Original anzeigen</text>
+<path d="M34 154H566" stroke="#dce5ed"/>
+<text x="34" y="190" font-size="20" font-weight="600" fill="#233341" text-anchor="start">La formation était-elle utile ?</text>
+<circle cx="47" cy="224" r="11" fill="#0969ae"/>
+<circle cx="47" cy="224" r="8.5" fill="#fff"/>
+<circle cx="47" cy="224" r="5.5" fill="#0969ae"/>
+<text x="72" y="231" font-size="19" font-weight="400" fill="#233341" text-anchor="start">Oui, tout à fait</text>
+<circle cx="47" cy="263" r="11" fill="#718697"/>
+<circle cx="47" cy="263" r="9" fill="#fff"/>
+<text x="72" y="270" font-size="19" font-weight="400" fill="#233341" text-anchor="start">En partie</text>
+</svg>

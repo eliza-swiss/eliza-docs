@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="900" height="450" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Eine News übersetzen</title>
+<desc id="desc">Im geöffneten Sprachmenü neben Teilen ist Französisch hervorgehoben.</desc>
+<rect x="0" y="0" width="600" height="300" rx="0" fill="#eef3f7" stroke="none"/>
+<rect x="0" y="0" width="600" height="42" rx="0" fill="#344653" stroke="none"/>
+<text x="22" y="28" font-size="18" font-weight="600" fill="#fff" text-anchor="start">News  ›  Qualitätsmanagement</text>
+<text x="578" y="27" font-size="15" font-weight="400" fill="#e1edf5" text-anchor="end">Schematische Ansicht</text>
+<rect x="14" y="56" width="572" height="230" rx="10" fill="#fff" stroke="#dce5ed"/>
+<text x="34" y="93" font-size="19" font-weight="600" fill="#233341" text-anchor="start">Team Qualität</text>
+<text x="34" y="117" font-size="16" font-weight="400" fill="#516777" text-anchor="start">18. Dezember 2026</text>
+<rect x="438" y="68" width="42" height="42" rx="9" fill="#e7f3ff" stroke="#5ca5db"/>
+<path transform="translate(445 75) scale(1.1666666666666667)" fill-rule="evenodd" fill="#0969ae" d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17A15.7 15.7 0 019 11.35 15.7 15.7 0 016.69 8h-2a17.6 17.6 0 002.98 4.56l-5.1 5.06L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17z"/>
+<path transform="translate(498 78) scale(0.9583333333333334)" fill-rule="evenodd" fill="#516777" d="M18 16a3 3 0 00-2.2 1l-7.1-4.1a3 3 0 000-1.8L15.8 7a3 3 0 10-.8-1.8l-7.1 4.1a3 3 0 100 5.4l7.1 4.1A3 3 0 1018 16z"/>
+<path transform="translate(542 78) scale(0.9583333333333334)" fill-rule="evenodd" fill="#516777" d="M6 2h12v2h-1v7l3 3v2h-7v5l-1 2-1-2v-5H4v-2l3-3V4H6z"/>
+<path d="M34 136H565" stroke="#dce5ed"/>
+<text x="34" y="174" font-size="23" font-weight="700" fill="#233341" text-anchor="start">Interne Audits im Januar</text>
+<text x="34" y="210" font-size="19" font-weight="400" fill="#233341" text-anchor="start">Die Termine stehen fest.</text>
+<text x="34" y="237" font-size="19" font-weight="400" fill="#233341" text-anchor="start">Bitte prüfe den Auditplan</text>
+<text x="34" y="264" font-size="19" font-weight="400" fill="#233341" text-anchor="start">für deinen Bereich.</text>
+<rect x="348" y="120" width="220" height="154" rx="10" fill="#cbd6df" stroke="none"/>
+<rect x="348" y="116" width="220" height="154" rx="10" fill="#fff" stroke="#c1d0dd"/>
+<text x="370" y="149" font-size="19" font-weight="400" fill="#233341" text-anchor="start">Englisch</text>
+<rect x="355" y="167" width="206" height="46" rx="6" fill="#e7f3ff" stroke="none"/>
+<rect x="355" y="167" width="4" height="46" rx="2" fill="#0969ae" stroke="none"/>
+<text x="370" y="197" font-size="19" font-weight="700" fill="#0969ae" text-anchor="start">Französisch</text>
+<text x="370" y="245" font-size="19" font-weight="400" fill="#233341" text-anchor="start">Italienisch</text>
+<path d="m510 191 7 27 5-7 6 10 5-3-6-10 9-1Z" fill="#25364a" stroke="#fff" stroke-width="2"/>
+</svg>

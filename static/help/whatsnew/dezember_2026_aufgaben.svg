@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" width="900" height="465" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Aufgaben und Hinweise zu einem Dokument</title>
+<desc id="desc">Orange kennzeichnet die offene Lesebestätigung. Die blaue Zeile zeigt Mitteilungen zur Kenntnisnahme.</desc>
+<rect x="0" y="0" width="600" height="310" rx="0" fill="#eef3f7" stroke="none"/>
+<rect x="0" y="0" width="600" height="42" rx="0" fill="#344653" stroke="none"/>
+<text x="22" y="28" font-size="18" font-weight="600" fill="#fff" text-anchor="start">Dokumente  ›  Arbeitsanweisungen</text>
+<text x="578" y="27" font-size="15" font-weight="400" fill="#e1edf5" text-anchor="end">Schematische Ansicht</text>
+<rect x="14" y="56" width="572" height="240" rx="10" fill="#fff" stroke="#dce5ed"/>
+<text x="34" y="92" font-size="25" font-weight="700" fill="#233341" text-anchor="start">Wareneingang prüfen</text>
+<rect x="34" y="112" width="532" height="102" rx="8" fill="#fff4df" stroke="#f6cc89"/>
+<rect x="34" y="112" width="5" height="102" rx="2" fill="#f19517" stroke="none"/>
+<path transform="translate(51 126) scale(1)" fill-rule="evenodd" fill="#995100" d="M19 3h-4a3 3 0 00-6 0H5a2 2 0 00-2 2v15a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7-1a1 1 0 110 2 1 1 0 010-2zm-2 16l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 9z"/>
+<text x="85" y="146" font-size="20" font-weight="700" fill="#733e09" text-anchor="start">1 Aufgabe für dich</text>
+<text x="85" y="178" font-size="17" font-weight="400" fill="#233341" text-anchor="start">Bitte bestätige, dass du die</text>
+<text x="85" y="199" font-size="17" font-weight="400" fill="#233341" text-anchor="start">Anweisung gelesen hast.</text>
+<rect x="391" y="157" width="157" height="40" rx="7" fill="#fff" stroke="#d2b17a"/>
+<path transform="translate(401 166) scale(0.9166666666666666)" fill-rule="evenodd" fill="#0969ae" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+<text x="432" y="183" font-size="17" font-weight="600" fill="#0969ae" text-anchor="start">Bestätigen</text>
+<rect x="34" y="230" width="532" height="48" rx="8" fill="#e7f3ff" stroke="none"/>
+<path transform="translate(49 242) scale(1)" fill-rule="evenodd" fill="#0969ae" d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6v-5c0-3.1-1.6-5.6-4.5-6.3V3.5a1.5 1.5 0 00-3 0v1.2C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/>
+<text x="85" y="260" font-size="18" font-weight="600" fill="#0969ae" text-anchor="start">3 Benachrichtigungen zur Kenntnis</text>
+<path transform="translate(437 243) scale(1)" fill-rule="evenodd" fill="#0969ae" d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z"/>
+<text x="464" y="260" font-size="17" font-weight="600" fill="#0969ae" text-anchor="start">Anzeigen</text>
+</svg>
