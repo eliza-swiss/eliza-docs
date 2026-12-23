@@ -1,0 +1,22 @@
+# Vorschau und Veröffentlichung des Handbuchs
+
+## Vorschau
+
+Bei Pull Requests erzeugt GitHub Actions ein Vorschaupaket ohne Produktionszugang. Im Workflow-Lauf das Artefakt `handbuch-<Commit>` herunterladen, entpacken und im Ordner mit der Datei `index.html` starten.
+
+```sh
+python3 -m http.server 18082 --bind 127.0.0.1
+```
+
+[Lokale Vorschau öffnen](http://127.0.0.1:18082/). Nur vertrauenswürdige Vorschauen in einem eigenen Browserprofil öffnen. Absolute Links können externe Ziele aufrufen. Für einen eigenen Build in einem frischen Checkout mit Hugo Extended 0.147.0 `bash ci/build.sh vorschau` ausführen und anschliessend im Verzeichnis `public` den Server starten.
+
+## Veröffentlichung
+
+Ein Sync oder Push auf `main` baut und prüft das Handbuch. Die Veröffentlichung wird separat über **Actions → Handbuch für Exoscale → Run workflow** auf `main` mit der aktivierten Option zum Veröffentlichen gestartet. Nach Kontrolle des Commits die Umgebung freigeben. Der Upload verwendet das geprüfte Artefakt desselben Laufs. Bei einem Fehler nach dem Linkwechsel den Live-Stand prüfen.
+
+## Einrichtung durch den Betrieb
+
+- Für die GitHub-Umgebung `production` ausschliesslich den Branch `main` zulassen und eine Freigabe einrichten. Den Branch gegen unkontrollierte Änderungen schützen.
+- Eine kurzlebige [Tailscale-Anmeldung über OIDC](https://github.com/tailscale/github-action) nur für dieses Repository und das Subject `repo:eliza-swiss/eliza-docs:environment:production` einrichten. Der Tag `tag:docs-deploy` benötigt ausschliesslich TCP 22 zum Zielserver. Die Umgebungsvariablen `TS_CLIENT_ID` und `TS_AUDIENCE` müssen zur föderierten Identität passen.
+- Als **Umgebungsgeheimnisse** `WEB01_IP` (Tailnet-IPv4), `WEB01_HOST_KEY` (verifizierter öffentlicher SSH-Hostschlüssel mit Typ ohne Kommentar) und `WEB01_PRIVATE_KEY` (eigenes Schlüsselpaar für das Handbuch, nur privater Teil) setzen. Der zugehörige öffentliche Schlüssel gehört ausschliesslich zum eingeschränkten Upload-Konto für das Handbuch.
+- Vor der ersten Freigabe den Empfänger mit Ansible einrichten. GitHub Pages wird durch diesen Workflow nicht mehr aktualisiert. Die Veröffentlichung ändert weder DNS noch die Website der Hauptdomain.
