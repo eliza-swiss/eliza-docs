@@ -1,6 +1,12 @@
 # Vorschau und Veröffentlichung des Handbuchs
 
-## Vorschau
+## Interne Vorschau im Browser
+
+Mit aktiviertem Tailscale und entsprechender Netzfreigabe die Umgebung `review-<PR-Nummer>` oder den Link in der Zusammenfassung des Vorschaujobs öffnen. Der Import läuft nach einem erfolgreichen Build für offene Pull Requests aus diesem Repository. Nach einem neuen Push bis zum nächsten Import warten. Nach dem Schliessen oder Mergen entfernt der Dienst die Vorschau.
+
+Der Betrieb kann für den anklickbaren Link die Repository-Variable `WEB01_PREVIEW_HOST` auf den vollständigen MagicDNS-Namen setzen. Damit wird der Hostname im öffentlichen Workflow sichtbar. Der Netzwerkzugang bleibt auf das Tailnet beschränkt. Ohne diese Variable entfällt der Link-Job. Die interne URL ergibt sich aus HTTPS, dem MagicDNS-Namen und dem Port 30000 plus PR-Nummer. Das öffentliche Repository und die GitHub-Artefakte behalten ihre eigenen Leserechte.
+
+## Lokale ZIP-Vorschau
 
 Bei Pull Requests erzeugt GitHub Actions ein Vorschaupaket ohne Produktionszugang. Im Workflow-Lauf das Artefakt `handbuch-<Commit>` herunterladen, entpacken und im Ordner mit der Datei `index.html` starten.
 
