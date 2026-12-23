@@ -1,6 +1,6 @@
 # ELIZA Benutzerhandbuch
 
-[![Deploy Hugo site to Pages](https://github.com/eliza-swiss/eliza-docs/actions/workflows/hugo.yaml/badge.svg)](https://github.com/eliza-swiss/eliza-docs/actions/workflows/hugo.yaml)
+[![Handbuch für Exoscale](https://github.com/eliza-swiss/eliza-docs/actions/workflows/hugo.yaml/badge.svg)](https://github.com/eliza-swiss/eliza-docs/actions/workflows/hugo.yaml)
 
 Offizielles Benutzerhandbuch für [ELIZA](https://eliza.swiss) - Das Schweizer Qualitätsmanagementsystem.
 
@@ -14,14 +14,14 @@ Dieses Repository enthält die Quelldateien für das ELIZA Benutzerhandbuch. Die
 
 - **Static Site Generator:** [Hugo](https://gohugo.io/) (Extended Edition)
 - **Design:** Eigene Layouts basierend auf ELIZA Material Design
-- **Hosting:** [GitHub Pages](https://pages.github.com/)
+- **Hosting:** Exoscale mit Caddy
 - **CI/CD:** GitHub Actions
 
 ## Lokale Entwicklung
 
 ### Voraussetzungen
 
-- [Hugo Extended](https://gohugo.io/installation/) (v0.121.2+)
+- [Hugo Extended](https://gohugo.io/installation/) (v0.147.0)
 - [Git](https://git-scm.com/)
 
 ### Installation
@@ -40,7 +40,7 @@ Die Website ist dann unter `http://localhost:1313/` erreichbar.
 ### Build für Produktion
 
 ```bash
-hugo --gc --minify
+bash ci/build.sh release
 ```
 
 Die generierten Dateien befinden sich im `public/` Verzeichnis.
@@ -114,9 +114,9 @@ Das Handbuch umfasst folgende ELIZA-Module:
 
 1. Bearbeite die Markdown-Dateien in `eliza/<modul>/user_manual/`
 2. Führe das Sync-Script aus
-3. Die GitHub Action deployed automatisch
+3. GitHub Actions baut und prüft das Handbuch. Die Veröffentlichung erfolgt [manuell](ci/README.md).
 
-**Wichtig:** Dieses Repository ist read-only und wird automatisch synchronisiert. Direkte Änderungen werden bei der nächsten Synchronisation überschrieben.
+**Wichtig:** Synchronisierte Inhalte im Hauptrepository bearbeiten. Der nächste Sync kann lokale Änderungen an diesen Inhalten überschreiben.
 
 ## Lizenz
 

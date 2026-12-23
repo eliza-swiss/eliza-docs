@@ -4,17 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the documentation site for ELIZA (Swiss Quality Management System), built with Hugo and the Doks theme. The site is hosted at docs.eliza.swiss via GitHub Pages.
-
-**Important:** This repository is read-only and auto-synchronized from the main `eliza.uv` repository. Direct changes will be overwritten on next sync.
+Das ELIZA-Handbuch verwendet Hugo mit eigenen Layouts. Caddy liefert es auf Exoscale aus. Die synchronisierten Inhalte im Hauptrepository pflegen. Workflow und Build-Anleitung liegen hier.
 
 ## Commands
 
 ### Local Development
 ```bash
-# Initialize theme submodule (first time only)
-git submodule update --init --recursive
-
 # Start development server with drafts
 hugo server -D
 # Site available at http://localhost:1313/
@@ -39,12 +34,12 @@ eliza.uv (GitLab)              eliza-docs (GitHub)
                                  docs.eliza.swiss
 ```
 
-Content originates in `eliza.uv/eliza/<module>/user_manual/` directories. The sync script (`scripts/sync_docs_to_github.py` in eliza.uv) copies to `content/docs/`. GitHub Actions deploys on push to main.
+Content originates in `eliza.uv/eliza/<module>/user_manual/` directories. The sync script (`scripts/sync_docs_to_github.py` in eliza.uv) copies to `content/docs/`. GitHub Actions prüft jeden Push auf main. Die Veröffentlichung erfolgt manuell gemäss [Anleitung](ci/README.md).
 
 ### Key Files
 - `config.toml` - Hugo site configuration
-- `.github/workflows/hugo.yaml` - CI/CD pipeline (Hugo 0.121.2 extended)
-- `themes/doks/` - Theme (git submodule)
+- `.github/workflows/hugo.yaml` - CI/CD pipeline (Hugo 0.147.0 extended)
+- `layouts/` – eigene Vorlagen
 - `content/docs/` - All documentation modules (23 modules, ~182 files)
 
 ### Documentation Structure
