@@ -8,6 +8,8 @@ tags:
   - "faq"
   - "best-practices"
   - "effizienz"
+  - "bewertung"
+  - "cirs"
 ---
 
 
@@ -19,11 +21,9 @@ In diesem Kapitel findest du bewährte Vorgehensweisen, praktische Tipps und Ant
 
 ### Schnelle Navigation
 
-**Tastaturkürzel und Schnellzugriffe:**
-
-- **"Meine Meldungen"**: Zeigt alle von dir erstellten Meldungen
-- **"Mir zugewiesen"**: Zeigt deine aktuellen Aufgaben
-- **"Alle Meldungen"**: Übergreifende Suche über alle Meldekreise
+- Unter **Eingereicht von mir** findest du deine Einreichungen nach Status. Geheime Meldungen sind ausgenommen.
+- Unter **Mir zugewiesen** findest du die Meldungen, für die du zuständig bist.
+- Über **Neueste** gelangst du zu den jüngsten Meldungen.
 
 > **💡 Tipp:** Setze dir den Link zu "Mir zugewiesen" als Browser-Lesezeichen für den schnellen Tageseinstieg.
 
@@ -44,6 +44,26 @@ Wenn du viele ähnliche Meldungen bearbeiten musst:
 2. Filtere nach Status und Label
 3. Bearbeite systematisch von oben nach unten
 4. Nutze Vorlagen für wiederkehrende Antworten
+
+## Welche Bewertung passt zu deinem Team?
+
+### Hausdienst ohne Bewertung
+
+Eine Tür klemmt. Weise die Meldung der zuständigen Person zu und setze eine Frist. Mit **Keine Bewertung** bleibt die Karte auf die Angaben zum Auftrag beschränkt.
+
+### IT-Support mit einfacher Skala
+
+Ein einzelner Drucker ist ausgefallen. Auf derselben Etage gibt es ein Ersatzgerät. Dein Team kann dafür die **Dringlichkeit** auf **Gering** setzen. Fällt später der gesamte Druckdienst aus, ändere die Stufe auf **Hoch**. Im Verlauf siehst du beide Einschätzungen.
+
+### CIRS mit Risikomatrix
+
+Für den Aufbau eines CIRS findest du unter [CIRS einrichten und betreiben]({{< ref "07-cirs" >}}) eine Schritt-für-Schritt-Anleitung mit Abnahmetest.
+
+Zwei Proben tragen dasselbe Etikett. Dein Team schätzt die Wiederholung als **Möglich** und das Schadenspotenzial als **Hoch** ein. Die mitgelieferte Matrix ergibt **Hoch**. Der Status **Analyse** kann dabei bestehen bleiben, wenn ihr ihn im Meldekreis verwendet.
+
+Beginne die Fallbesprechung mit dem Filter **Unbewertet**. Öffne danach die Meldungen mit hohem Risiko. Prüfe im Verlauf, welche Einschätzungen zu einer Änderung geführt haben.
+
+Die [Bewertung im Meldekreis]({{< ref "03-meldekreise-verwalten" >}}) bestimmt, welche Auswahl dein Team sieht. Nutze Kategorien für das Thema, etwa **Labor**, und die Bewertung für das Risiko.
 
 ## Labels clever nutzen
 
@@ -95,13 +115,13 @@ Verwende das Format `Kategorie:Wert` für organisierte Labels:
 
 ### E-Mail-Flut vermeiden
 
-**Für Administratoren:**
+**Für Admins:**
 
 1. **Favoriten-Modus aktivieren**: Schalter «Automatische E-Mails an alle Beteiligten versenden» im Meldekreis deaktivieren – dann abonniert jede Person per Stern selbst die relevanten Meldungen (siehe [Meldekreise verwalten]({{< ref "03-meldekreise-verwalten" >}}))
 2. **Zentrale Benachrichtigungs-E-Mail** einrichten statt einzelner Admins
 3. **E-Mail-Filter** oder Ordner für Meldungs-E-Mails erstellen
 
-**Für Benutzer:**
+**Für Benutzende:**
 
 1. **Meldungen gezielt abonnieren**: Den Stern nur bei Meldungen setzen, die dich wirklich interessieren
 2. **Benachrichtigungs-Auswahl gezielt setzen** beim Kommentieren
@@ -120,7 +140,7 @@ Verwende das Format `Kategorie:Wert` für organisierte Labels:
 
 ### Antwortvorlagen erstellen
 
-Als Bearbeiter kannst du persönliche Antwortvorlagen für häufige Antworten erstellen, so viele du brauchst:
+Wenn du Meldungen bearbeitest, kannst du persönliche Antwortvorlagen für häufige Antworten erstellen, so viele du brauchst:
 
 1. Öffne einen Meldekreis
 2. Klicke auf **"Antwortvorlagen"**
@@ -157,7 +177,7 @@ Links in derselben Leiste schaltest du **"Interner Kommentar"** ein. Dann färbe
 **In der Suchleiste:**
 - Meldungsnummern: `#42` oder `BUG-42`
 - Stichworte aus Titel oder Beschreibung
-- Namen von Benutzern
+- Namen von Benutzenden
 
 ### Filter kombinieren
 
@@ -166,7 +186,7 @@ Links in derselben Leiste schaltest du **"Interner Kommentar"** ein. Dann färbe
 | Ziel | Filter |
 |------|--------|
 | Überfällige Aufgaben | Status: "In Bearbeitung" + Frist überschritten |
-| Eigene offene Meldungen | Ersteller: Ich + Status: nicht "Erledigt" |
+| Eigene offene Meldungen | Erstellt von: Ich + Status: nicht "Erledigt" |
 | Dringende neue Meldungen | Status: "Neu" + Label: "Priorität:Kritisch" |
 
 ## Zusammenarbeit im Team
@@ -183,13 +203,13 @@ Bei Zuständigkeitswechsel:
 ### Interne vs. Externe Kommunikation
 
 **Interne Kommentare nutzen für:**
-- Rückfragen an Kollegen
+- Rückfragen im Team
 - Technische Details
 - Zwischenstände
 - Kritische Anmerkungen
 
 **Öffentliche Kommentare für:**
-- Kommunikation mit Meldern
+- Kommunikation mit Meldenden
 - Offizielle Stellungnahmen
 - Lösungsmitteilungen
 
@@ -255,11 +275,11 @@ Bei Problemen mit Meldungen:
 **Mögliche Ursachen:**
 
 1. **Keine Berechtigung**: Du hast nicht `add_issue`
-2. **Geschützter Meldekreis**: Nur bestimmte Benutzer dürfen erstellen
+2. **Geschützter Meldekreis**: Nur bestimmte Benutzende dürfen erstellen
 3. **Meldekreis nicht sichtbar**: Du siehst den Meldekreis gar nicht
 
 **Lösung:**
-- Wende dich an deinen Administrator
+- Wende dich an die Administration
 - Prüfe, ob du im richtigen Meldekreis bist
 - Nutze ggf. ein öffentliches Formular
 
@@ -269,7 +289,7 @@ Bei Problemen mit Meldungen:
 
 **Mögliche Ursachen:**
 
-1. **Benachrichtigungen kommen im Dashboard an**: Als ELIZA-Benutzer erhältst du Benachrichtigungen über die Glocke im Dashboard, nicht als direkte E-Mail
+1. **Benachrichtigungen kommen im Dashboard an**: Mit einem ELIZA-Benutzerkonto erhältst du Benachrichtigungen über die Glocke im Dashboard, nicht als direkte E-Mail
 2. **Meldung nicht abonniert**: Im Favoriten-Modus musst du die Meldung mit dem Stern abonnieren
 3. **E-Mails persönlich deaktiviert**: Einstellung «Benachrichtigungen per E-Mail erhalten» ist ausgeschaltet
 4. **Spam-Filter**: E-Mails landen im Spam
@@ -303,25 +323,29 @@ Bei Problemen mit Meldungen:
 
 **Frage: Kann ich eine Meldung löschen?**
 
-Nur Benutzer mit `delete_issue`-Berechtigung oder Meldekreis-Admins können Meldungen löschen. Aus Nachvollziehbarkeit empfehlen wir stattdessen das Archivieren.
+Nur Benutzende mit `delete_issue`-Berechtigung oder Meldekreis-Admins können Meldungen löschen. Aus Nachvollziehbarkeit empfehlen wir stattdessen das Archivieren.
 
 ---
 
 **Frage: Wie finde ich meine alten Meldungen?**
 
-Klicke auf "Meine Meldungen" im Dashboard. Dort siehst du alle von dir erstellten Meldungen, unabhängig vom Status.
+Öffne **Eingereicht von mir** und wähle den passenden Status oder **Archiviert**. Anonyme Meldungen aus dem Standardformular sind keinem Konto zugeordnet und fehlen deshalb in der Liste.
+
+**Warum fehlt meine CIRS-Meldung?**
+
+Die CIRS-Vorlage legt Meldungen als **Geheim** an. Solche Fälle erscheinen nie unter **Eingereicht von mir**, auch wenn du beim Melden angemeldet warst. Wenn du im Meldekreis als Admin oder beim Fall als beitragende Person eingetragen bist, kannst du die Meldung über ihren direkten Link öffnen.
 
 ---
 
 **Frage: Kann ich eine anonyme Meldung nachträglich "enttarnen"?**
 
-Nein. Bei anonymen Meldungen wird keine Benutzerverknüpfung gespeichert. Auch Administratoren können nicht sehen, wer die Meldung erstellt hat.
+Bei der Auswahl **Anonyme Meldung** im Standardformular wird kein Benutzerkonto mit der Meldung verknüpft. Kontaktangaben, Freitext und Dateien können die Person trotzdem erkennbar machen.
 
 ### Meldekreise
 
 **Frage: Wie viele Meldekreise sollte man haben?**
 
-So wenige wie möglich, so viele wie nötig. Typisch sind 3-8 Meldekreise für ein mittelgrosses Unternehmen. Zu viele Meldekreise verwirren Benutzer.
+So wenige wie möglich, so viele wie nötig. Typisch sind 3-8 Meldekreise für ein mittelgrosses Unternehmen. Zu viele Meldekreise verwirren die Benutzenden.
 
 ---
 
@@ -343,9 +367,9 @@ Die Sichtbarkeit hängt ab von: Klassifikation der Meldung, Sichtbarkeit des Mel
 
 ---
 
-**Frage: Kann ein externer Benutzer ohne ELIZA-Account Meldungen erstellen?**
+**Frage: Kann eine externe Person ohne ELIZA-Account Meldungen erstellen?**
 
-Ja, wenn ein öffentliches Formular für den Meldekreis aktiviert ist. Der externe Benutzer erhält per E-Mail einen Link zum Nachverfolgen.
+Ja, wenn ein öffentliches Formular für den Meldekreis aktiviert ist. Die externe Person erhält per E-Mail einen Link zum Nachverfolgen.
 
 ### Sonstiges
 
@@ -357,13 +381,13 @@ ELIZA ist als responsive Webanwendung gestaltet und funktioniert auf mobilen Ger
 
 **Frage: Kann ich Meldungen per E-Mail erstellen?**
 
-Standardmässig nicht. Es gibt jedoch Integrationsmöglichkeiten. Wende dich an deinen Administrator.
+Standardmässig nicht. Es gibt jedoch Integrationsmöglichkeiten. Wende dich an die Administration.
 
 ---
 
 **Frage: Werden Änderungen protokolliert?**
 
-Ja. Alle Änderungen werden im Audit-Log festgehalten. Administratoren können die Historie einsehen.
+Ja. Alle Änderungen werden im Audit-Log festgehalten. Admins können die Historie einsehen.
 
 ## Checklisten
 
@@ -390,7 +414,7 @@ Ja. Alle Änderungen werden im Audit-Log festgehalten. Administratoren können d
 ### Checkliste: Meldekreis einrichten
 
 - [ ] Eindeutiger, beschreibender Name?
-- [ ] Beschreibung für Benutzer?
+- [ ] Beschreibung für Benutzende?
 - [ ] Sichtbarkeit passend gewählt?
 - [ ] Mindestens 2 Admins zugewiesen?
 - [ ] Team-Mitglieder definiert?
@@ -412,6 +436,6 @@ Die wichtigsten Tipps auf einen Blick:
 
 ---
 
-**Du hast weitere Fragen?** Wende dich an deinen Administrator oder das Support-Team.
+**Du hast weitere Fragen?** Wende dich an die Administration oder das Support-Team.
 
 **Zurück zur [Übersicht](./)**

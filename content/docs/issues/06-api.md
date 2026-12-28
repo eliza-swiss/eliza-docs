@@ -8,6 +8,7 @@ tags:
   - "integration"
   - "automation"
   - "kategorien"
+  - "bewertung"
 ---
 
 
@@ -20,8 +21,10 @@ Das Meldungen-Modul bietet eine vollständige REST API für die Integration mit 
 | Ressource | Endpunkt | Beschreibung |
 |-----------|----------|--------------|
 | Meldekreise | `/api/issue/tracker` | Meldekreise verwalten |
+| Bewertungsart | `/api/issue/tracker/{id}/assessment` | Skala oder Matrix einrichten oder die Bewertung ausschalten |
 | Kategorien | `/api/issue/category` | Kategorien (Themen) verwalten |
 | Meldungen | `/api/issue/issue` | Meldungen verwalten |
+| Bewertung | `/api/issue/issue/{id}/assessment` | Aktuelle Bewertung lesen oder speichern |
 
 ## Authentifizierung
 
@@ -88,6 +91,40 @@ POST /api/issue/tracker
 ```http
 PATCH /api/issue/tracker/{id}
 ```
+
+### Bewertung im Meldekreis konfigurieren
+
+Mit `GET /api/issue/tracker/{id}/assessment` liest du die Konfiguration des Meldekreises. Ersetze `{id}` durch die **ID des Meldekreises**, nicht die einer Meldung. Für das Lesen und Speichern musst du den Meldekreis bearbeiten dürfen.
+
+- `version` ist anfangs `0`. Verwende diese Zahl beim Speichern als `expected_version`.
+- `definition` enthält die aktuelle Konfiguration. Ohne Bewertung lautet sie `{"mode": "off"}` und `active_scheme_id` ist `null`.
+- `last_active_mode` zeigt die aktive Bewertungsart (`scale` oder `matrix`). Während einer Pause bleibt die zuletzt aktive Art erhalten. War die Bewertung noch nie aktiv, ist der Wert `null`.
+- `presets.scale` und `presets.matrix` enthalten die zuletzt verwendete Skala und Matrix dieses Meldekreises. Hast du eine Art noch nie verwendet, erhältst du die Standardvorlage.
+
+**Beispiel: Dringlichkeit einrichten**
+
+Sende die vollständige Konfiguration als JSON an `PUT /api/issue/tracker/{id}/assessment`. Das Beispiel gilt für einen Meldekreis mit Version `0`.
+
+```json
+{
+  "expected_version": 0,
+  "definition": {
+    "mode": "scale",
+    "title": "Dringlichkeit",
+    "levels": [
+      {"label": "Bei Gelegenheit", "color": "#26845d"},
+      {"label": "Normal", "color": "#de8a0a"},
+      {"label": "Dringend", "color": "#c73842"}
+    ]
+  }
+}
+```
+
+Für eine **Matrix** übernimmst du stattdessen das Objekt aus `presets.matrix` als `definition`. Jede Achse (`x`, `y`) hat einen Namen (`label`) und zwei bis fünf Werte (`values`). `cells[y][x]` gibt für jede Zeile und Spalte die Position der Stufe in `levels` an. Die Zählung beginnt bei `0`. Skala und Matrix erlauben zwei bis zehn Stufen.
+
+**Pausieren oder wechseln:** Mit `{"mode": "off"}` als `definition` pausierst du die Bewertung. Wenn du dieselbe Art wieder aktivierst, gelten die bisherigen Bewertungen wieder. Wechselst du von Skala zu Matrix oder umgekehrt, bleiben sie nur im Verlauf erhalten. Vergleiche die gewünschte Art mit `last_active_mode`. Steht dort die jeweils andere Art, bestätige den gewollten Wechsel auch nach einer Pause mit `"confirm_switch": true` neben `expected_version`.
+
+Bei Erfolg erhältst du denselben Aufbau wie bei GET. Unveränderte Einstellungen erzeugen keine neue Version. Bei `400` prüfst du die Definition und die Wechselbestätigung. Bei `409` hat sich die Konfiguration geändert. Lies sie erneut und vergleiche die Änderungen, bevor du speicherst.
 
 ### Meldekreis archivieren und reaktivieren
 
@@ -277,7 +314,7 @@ GET /api/issue/issue
 - `tracker` - Meldekreis-ID
 - `state` - Status (new, pending, accepted, active, effectiveness_check, resolved, rejected)
 - `archived` - Archiviert (true/false)
-- `assigned_user` - Zuständiger Benutzer (ID)
+- `assigned_user` - Zuständiges Benutzerkonto (ID)
 - `classification` - Klassifikation (official, confidential, secret)
 
 **Beispiel:**
@@ -321,7 +358,7 @@ POST /api/issue/issue
 | deadline | date | Nein | Frist (YYYY-MM-DD) |
 | process_ids | array | Nein | Verknüpfte Prozesse (IDs) |
 
-Status, eigener Status, Zuständigkeit und Mitwirkende gibst du beim Erfassen nicht mit. Schickst du `state`, `custom_state_id`, `assigned_user_id` oder `contributor_ids` mit einem Wert, antwortet die API mit 400; nur `state` mit dem Grundwert `new` einer neuen Meldung nimmt sie an. Bei `state`, `custom_state_id` und `assigned_user_id` nennt sie die Aktion, die das stattdessen tut (siehe [Status, Zuständigkeit und Frist ändern](#status-zustandigkeit-und-frist-andern)); bei `contributor_ids` nennt sie keine, denn Mitwirkende ergänzt ELIZA selbst. Eine neue Meldung beginnt im Startstatus des Meldekreises, die Zuständigkeit setzt du danach mit der Aktion `assign`.
+Status, eigener Status, Zuständigkeit und Mitwirkende gibst du beim Erfassen nicht mit. Schickst du `state`, `custom_state_id`, `assigned_user_id` oder `contributor_ids` mit einem Wert, antwortet die API mit 400; nur `state` mit dem Grundwert `new` einer neuen Meldung nimmt sie an. Bei `state`, `custom_state_id` und `assigned_user_id` nennt sie die Aktion, die das stattdessen tut (siehe [Status, Zuweisung und Frist bearbeiten](#status-zuweisung-und-frist-bearbeiten)); bei `contributor_ids` nennt sie keine, denn Mitwirkende ergänzt ELIZA selbst. Eine neue Meldung beginnt im Startstatus des Meldekreises, die Zuständigkeit setzt du danach mit der Aktion `assign`.
 
 Wie beim Formular «Meldung erfassen» wirst du Mitwirkende oder Mitwirkender der neuen Meldung, ausser bei geheimen und anonymen Meldungen. Damit bekommst du die Benachrichtigungen zu Antworten auf die Meldung, auch mit dem technischen Konto einer Integration.
 
@@ -367,7 +404,7 @@ curl -X PATCH -H "Authorization: Token TOKEN" \
 
 Diese Felder änderst du weder mit `PATCH` noch mit `PUT`: `state`, `custom_state_id`, `tracker_id`, `assigned_user_id`, `deadline` und `contributor_ids`. Schickst du einen anderen Wert als den aktuellen, antwortet die API mit 400 und nennt, wie du es stattdessen änderst. Ein Wert, der dem aktuellen gleicht, ist kein Fehler. Den Meldekreis wechselst du in ELIZA unter «Meldung verschieben», Mitwirkende ergänzt ELIZA selbst.
 
-### Status, Zuständigkeit und Frist ändern
+### Status, Zuweisung und Frist bearbeiten
 
 Status, Zuständigkeit und Frist ändern die Aktionen. Sie laufen wie das Antwortformular in ELIZA: Die Änderung steht im Verlauf der Meldung, und ELIZA benachrichtigt die Beteiligten. Das gilt für jeden Zugang, auch für Integrationen und KI-Tools.
 
@@ -414,6 +451,58 @@ curl -X POST -H "Authorization: Token TOKEN" \
 - Zuständig kann nur eine aktive Person aus den Admins und dem Team des Meldekreises werden. Eine bestehende Zuständigkeit ausserhalb davon bleibt erhalten, solange du sie nicht änderst.
 - Wechselt eine Aktion nichts und hat sie keinen Text, antwortet die API mit der Meldung, wie sie ist.
 - `GET /api/issue/issue/{id}/allowed_actions` nennt, was du bei dieser Meldung gerade ausführen darfst: `transitions` (Aktionen für den Status), `custom_states` (eigene Status für `set_state`), `assign` und `set_deadline`.
+
+### Bewertung lesen und speichern
+
+Für beide Aufrufe musst du die Meldung bearbeiten dürfen. Der Meldekreis muss eine [Bewertung]({{< ref "03-meldekreise-verwalten" >}}) verwenden. Ersetze `{id}` durch die ID der Meldung.
+
+**1. Aktuellen Stand abrufen**
+
+<pre>GET /api/issue/issue/{id}/assessment</pre>
+
+| Feld der Antwort | Bedeutung |
+|---|---|
+| `active_scheme_id` | ID der aktuell gültigen Konfiguration. Übernimm sie beim Speichern als `scheme_id`. |
+| `definition` | Aktuelle Bewertungsart (`mode`), Stufen (`levels`) und bei einer Matrix beide Achsen sowie die Zuordnung (`cells`). |
+| `recorded_definition` | Konfiguration zum Zeitpunkt der Bewertung. Lies die gespeicherten Positionen `level`, `x` und `y` mit dieser Konfiguration aus. Ohne Bewertung ist der Wert `null`. |
+| `scheme_id` | Konfiguration der gespeicherten Bewertung. Sie kann von `active_scheme_id` abweichen. |
+| `revision` | Stand der Bewertung. Bei einer unbewerteten Meldung ist der Wert `0`. |
+| `level`, `label` | Gespeicherte Position und angezeigte Bezeichnung der Stufe. Nach einer Umbenennung kann `label` vom ursprünglichen Namen in `recorded_definition.levels[level].label` abweichen. Ohne Bewertung sind beide `null`. |
+| `x`, `y` | Gewählte Spalte und Zeile. Bei einer Skala oder ohne Bewertung sind beide `null`. |
+
+Wenn dein Team eine Matrix von drei auf zwei Spalten verkleinert, bleibt die frühere dritte Spalte mit `x = 2` in `recorded_definition` erhalten. Für die nächste Bewertung wählst du eine der beiden Spalten aus `definition`.
+
+**2. Auswahl übermitteln**
+
+Sende die Daten als JSON an `POST /api/issue/issue/{id}/assessment`. Kopiere `active_scheme_id` und `revision` aus der letzten Antwort in `scheme_id` und `expected_revision`. Alle Positionen beginnen bei `0`. Die IDs in den Beispielen sind fiktiv.
+
+Bei einer **Skala** (`mode` = `scale`) wählst du mit `level` die Stufe. Hier erhält eine unbewertete Meldung die zweite Stufe.
+
+<pre>{
+  "scheme_id": 7,
+  "expected_revision": 0,
+  "level": 1
+}</pre>
+
+Bei einer **Matrix** (`mode` = `matrix`) sendest du ausschliesslich die beiden Positionen neben den Pflichtfeldern. Im Beispiel wählst du die zweite Spalte und die dritte Zeile. ELIZA ermittelt die Stufe aus `definition.cells[y][x]`.
+
+<pre>{
+  "scheme_id": 12,
+  "expected_revision": 38,
+  "x": 1,
+  "y": 2
+}</pre>
+
+**3. Antwort prüfen**
+
+Bei Erfolg erhältst du den aktuellen Stand mit HTTP 200. Verwende bei der nächsten Änderung die zurückgegebene `revision`. Eine unveränderte Auswahl unter derselben Konfiguration erzeugt keinen zusätzlichen Verlaufseintrag.
+
+| HTTP-Status | Was kannst du tun? |
+|---|---|
+| 400 | Prüfe die Positionen und Feldnamen. Sende entweder `level` oder beide Felder `x` und `y`. |
+| 403 | Prüfe deine Bearbeitungsrechte. Auf archivierten Meldungen kannst du keine Bewertung speichern. |
+| 404 | Prüfe die Meldungs-ID, die Sichtbarkeit und ob die Bewertung aktiviert ist. |
+| 409 | Die Konfiguration oder Bewertung hat sich geändert. Rufe den Stand erneut ab und prüfe die Auswahl vor dem nächsten POST. |
 
 ### Meldung löschen
 

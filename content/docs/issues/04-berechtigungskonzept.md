@@ -8,6 +8,7 @@ tags:
   - "sichtbarkeit"
   - "klassifikation"
   - "sicherheit"
+  - "bewertung"
 ---
 
 
@@ -38,11 +39,11 @@ Das Berechtigungssystem basiert auf drei Ebenen:
 
 ## 1. Systemgruppen
 
-Systemgruppen werden von ELIZA-Administratoren zugewiesen und bestimmen die Basis-Berechtigungen für das Meldungen-Modul.
+Systemgruppen werden von der ELIZA-Administration zugewiesen und bestimmen die Basis-Berechtigungen für das Meldungen-Modul.
 
 ### issue_users
 
-**Beschreibung:** Standard-Benutzer für das Meldungen-Modul
+**Beschreibung:** Standard-Benutzende für das Meldungen-Modul
 
 **Berechtigungen:**
 
@@ -66,7 +67,7 @@ Systemgruppen werden von ELIZA-Administratoren zugewiesen und bestimmen die Basi
 
 ### issue_admin
 
-**Beschreibung:** Administrator für das Meldungen-Modul
+**Beschreibung:** Admins für das Meldungen-Modul
 
 **Berechtigungen:**
 
@@ -100,7 +101,7 @@ Jeder Meldekreis hat eigene Rollen, die die Systemgruppen ergänzen oder übersc
 
 ### Meldekreis-Admins
 
-**Definition:** Benutzer, die im Feld "Admins" eines Meldekreises eingetragen sind
+**Definition:** Benutzende, die im Feld "Admins" eines Meldekreises eingetragen sind
 
 **Rechte:**
 
@@ -112,15 +113,15 @@ Jeder Meldekreis hat eigene Rollen, die die Systemgruppen ergänzen oder übersc
 - Können als Zuständige zugewiesen werden
 - Erhalten Benachrichtigungen bei neuen Meldungen
 
-> **💡 Tipp:** Admin-Rechte auf Meldekreis-Ebene sind unabhängig von den Systemgruppen. Ein Benutzer mit nur `issue_users` kann trotzdem Admin eines bestimmten Meldekreises sein.
+> **💡 Tipp:** Admin-Rechte auf Meldekreis-Ebene sind unabhängig von den Systemgruppen. Ein Benutzerkonto mit nur `issue_users` kann trotzdem Admin eines bestimmten Meldekreises sein.
 
 ### Team-Mitglieder
 
-**Definition:** Benutzer, die im Feld "Team" eines Meldekreises eingetragen sind
+**Definition:** Benutzende, die im Feld "Team" eines Meldekreises eingetragen sind
 
 **Rechte:**
 
-- Können alle Meldungen im Meldekreis sehen (ausser "geheime")
+- Sehen Meldungen gemäss Klassifizierung, Bearbeitungsstand und eigener Beteiligung
 - Können Meldungen bearbeiten
 - Können Kommentare hinzufügen
 - Können als Zuständige zugewiesen werden
@@ -137,7 +138,7 @@ Jeder Meldekreis hat eigene Rollen, die die Systemgruppen ergänzen oder übersc
 | **"Können Übersicht sehen"** aktiviert | Können alle sichtbaren Meldungen einsehen |
 | **"Können Übersicht sehen"** deaktiviert | Können nur neue Meldungen erstellen |
 
-**Hinweis:** Benutzer müssen einer Gruppe zugeordnet sein, die zur Organisationseinheit gehört.
+**Hinweis:** Benutzende müssen einer Gruppe zugeordnet sein, die zur Organisationseinheit gehört.
 
 ## 3. Sichtbarkeit (Meldekreis-Ebene)
 
@@ -149,16 +150,16 @@ Die Sichtbarkeit eines Meldekreises bestimmt, wer ihn grundsätzlich sehen kann.
 
 **Wer sieht den Meldekreis?**
 
-- Alle Benutzer mit `view_tracker`-Berechtigung
+- Alle Benutzenden mit `view_tracker`-Berechtigung
 
 **Wer kann Meldungen erstellen?**
 
-- Alle Benutzer mit `add_issue`-Berechtigung
+- Alle Benutzenden mit `add_issue`-Berechtigung
 
 **Wer kann Meldungen bearbeiten?**
 
 - Admins und Team des Meldekreises
-- Benutzer mit `delete_issue`-Berechtigung (für normale Meldungen)
+- Benutzende mit `delete_issue`-Berechtigung (für normale Meldungen)
 
 ### Geschützt
 
@@ -167,14 +168,14 @@ Die Sichtbarkeit eines Meldekreises bestimmt, wer ihn grundsätzlich sehen kann.
 **Wer sieht den Meldekreis?**
 
 - Admins und Team des Meldekreises
-- Benutzer mit `delete_tracker`-Berechtigung
-- Benutzer aus beteiligten Organisationseinheiten (wenn "Können Übersicht sehen" aktiviert)
+- Benutzende mit `delete_tracker`-Berechtigung
+- Benutzende aus beteiligten Organisationseinheiten (wenn "Können Übersicht sehen" aktiviert)
 
 **Wer kann Meldungen erstellen?**
 
 - Admins und Team des Meldekreises
-- Benutzer aus beteiligten Organisationseinheiten
-- Alle Benutzer (wenn "Alle können Meldungen erstellen" aktiviert)
+- Benutzende aus beteiligten Organisationseinheiten
+- Alle Benutzenden (wenn "Alle können Meldungen erstellen" aktiviert)
 
 ### Vertraulich
 
@@ -186,10 +187,20 @@ Die Sichtbarkeit eines Meldekreises bestimmt, wer ihn grundsätzlich sehen kann.
 
 **Wer kann Meldungen erstellen?**
 
-- Nur Admins und Team des Meldekreises
-- Benutzer aus beteiligten Organisationseinheiten
+- Admins und Team des Meldekreises
+- Benutzende aus beteiligten Organisationseinheiten
+- Personen mit Melderecht, wenn **Alle Benutzenden können neue Meldungen erstellen** aktiviert ist
+- Bei aktiviertem öffentlichem Formular auch Personen mit dem Link ohne Anmeldung
 
-> **⚠️ Wichtig:** Bei vertraulichen Meldekreisen muss mindestens ein Admin zugewiesen sein! Die Sichtbarkeit kann danach nicht mehr auf "normal" oder "geschützt" geändert werden.
+Die Kachel kann auch für weitere Personen mit Modulzugang sichtbar sein. Sie können je nach Konfiguration über das Portal melden. Der Zugang zum internen Kanban und zu den einzelnen Fällen bleibt separat geregelt.
+
+> Geschützte und vertrauliche Meldekreise brauchen mindestens einen aktiven Admin. Nur eingetragene Meldekreis-Admins können die Admin-Liste ändern oder den Schutz eines geschützten Meldekreises aufheben. Bei vertraulichen Meldekreisen bleibt der Schutz dauerhaft bestehen.
+
+### Wer darf ein Meldeformular verwalten und auswerten?
+
+Erstellt ein Online-Formular Meldungen in geschützten oder vertraulichen Meldekreisen, brauchst du zusätzlich zu den Bearbeitungsrechten an der Formularvorlage einen Admin-Eintrag in **jedem** dieser Meldekreise. Das gilt auch für ELIZA-Superadmins. Eine pausierte Formularaktion zählt weiterhin.
+
+Du kannst ein freigegebenes Formular ausfüllen, ohne die Antworten anderer Personen einsehen zu dürfen. Wie du diese Trennung mit einem zweiten Konto prüfst, zeigt [CIRS einrichten und betreiben]({{< ref "07-cirs" >}}).
 
 ## 4. Klassifikation (Meldungs-Ebene)
 
@@ -201,8 +212,8 @@ Jede Meldung hat eine eigene Klassifikation, die die Sichtbarkeit innerhalb des 
 
 **Wer sieht die Meldung?**
 
-- Alle Benutzer, die den Meldekreis sehen können
-- Nach Statusänderung zu "akzeptiert" oder höher: Auch allgemeine Benutzer mit `view_issue`
+- Alle Benutzenden, die den Meldekreis sehen können
+- Nach Statusänderung zu "akzeptiert" oder höher: Auch allgemeine Benutzende mit `view_issue`
 
 **Einschränkung:** Nur bei Meldekreisen mit Sichtbarkeit "normal" verfügbar.
 
@@ -213,12 +224,12 @@ Jede Meldung hat eine eigene Klassifikation, die die Sichtbarkeit innerhalb des 
 **Wer sieht die Meldung?**
 
 - Admins des Meldekreises
-- Team-Mitglieder des Meldekreises
-- Beitragende (contributors) der Meldung
+- Beitragende der Meldung
+- Team-Mitglieder je nach Meldekreis, Status und Beteiligung
 
 **Besonderheiten:**
 
-- Ersteller sieht seine eigene Meldung
+- Wer die Meldung erstellt hat, sieht sie
 - Beitragende werden automatisch hinzugefügt, wenn sie kommentieren
 
 ### Geheim
@@ -232,11 +243,29 @@ Jede Meldung hat eine eigene Klassifikation, die die Sichtbarkeit innerhalb des 
 
 **Besonderheiten:**
 
-- Ersteller sieht seine eigene Meldung NICHT mehr
-- Ersteller wird NICHT als Beitragender hinzugefügt
-- Team-Mitglieder sehen die Meldung NICHT
+- Wer meldet, wird dadurch nicht automatisch als beitragende Person eingetragen.
+- Die Teamrolle allein reicht nicht zum Lesen. Nur Meldekreis-Admins können die geheime Meldung bearbeiten.
+- Bei einer Zuweisung über **Antworten** wird die zuständige Person als Beitragende hinzugefügt und kann die Meldung lesen.
 
-> **⚠️ Wichtig:** Geheime Meldungen sind für sensible Inhalte gedacht, bei denen auch der Ersteller keinen Zugriff haben soll (z.B. Whistleblowing).
+> **⚠️ Wichtig:** Geheime Meldungen sind für sensible Inhalte gedacht, bei denen auch die erstellende Person keinen Zugriff haben soll (z.B. Whistleblowing).
+
+## Wer darf Bewertungen sehen und ändern?
+
+Für die [Einstellungen der Bewertung]({{< ref "03-meldekreise-verwalten" >}}) und die [Einstufung einer Meldung]({{< ref "02-meldungen-verwalten" >}}) gelten unterschiedliche Rechte.
+
+| Was möchtest du tun? | Welche Berechtigung brauchst du? |
+|---|---|
+| Bewertungsart, Stufen und Farben festlegen | Du darfst den Meldekreis bearbeiten. |
+| Heatmap oder Verteilung ansehen | Du darfst den Meldekreis bearbeiten und Meldungen ansehen. Die Auswertung zählt nur bearbeitbare, nicht archivierte Meldungen. |
+| Stufe und Verlauf einer Meldung ansehen | Du darfst diese Meldung bearbeiten. |
+| Eine Bewertung speichern | Du darfst diese Meldung bearbeiten und sie ist nicht archiviert. |
+| Nach einer Stufe oder **Unbewertet** filtern | Der Filter berücksichtigt nur Meldungen, die du bearbeiten darfst. |
+
+Mit reinem Leserecht kannst du eine Meldung öffnen. Die Bewertung und der Verlauf bleiben für dich verborgen. Das gilt auch für Kanban-Karten, Listen und den Zugriff über die API.
+
+**Beispiel aus dem CIRS-Team**
+
+Du darfst fünf Meldungen lesen und zwei davon bearbeiten. Mit **Alle** kannst du alle fünf sehen. Wählst du eine Risikostufe, kommen nur die beiden bearbeitbaren Meldungen als Treffer infrage.
 
 ## Berechtigungsmatrix
 
@@ -256,26 +285,28 @@ Jede Meldung hat eine eigene Klassifikation, die die Sichtbarkeit innerhalb des 
 
 | Benutzertyp | Normal | Geschützt | Vertraulich |
 |-------------|--------|-----------|-------------|
-| issue_users | ✅ | ❌** | ❌ |
-| issue_admin | ✅ | ❌** | ❌ |
+| issue_users | ✅ | ❌* | ❌* |
+| issue_admin | ✅ | ❌* | ❌* |
 | Meldekreis-Admin | ✅ | ✅ | ✅ |
 | Team-Mitglied | ✅ | ✅ | ✅ |
 | Beteiligte Orgunit | ✅ | ✅ | ✅ |
 
-**Mit "Alle können Meldungen erstellen" aktiviert: ✅
+\* Mit der Option **Alle Benutzenden können neue Meldungen erstellen** können auch Personen mit allgemeinem Melderecht hier melden.
 
 ### Meldung bearbeiten
+
+Die folgenden Tabellen zeigen den klassischen Ablauf im normalen Meldekreis. Bearbeiten setzt immer Leserecht voraus. Im vertraulichen Meldekreis gibt die Teamrolle allein keinen Zugang zum einzelnen Fall. Eigene Status können die Sichtbarkeit weiter einschränken.
 
 | Benutzertyp | Öffentlich | Vertraulich | Geheim |
 |-------------|------------|-------------|--------|
 | issue_users | ❌ | ❌ | ❌ |
 | issue_admin | ✅* | ❌ | ❌ |
 | Meldekreis-Admin | ✅ | ✅ | ✅ |
-| Team-Mitglied | ✅ | ✅ | ❌ |
-| Ersteller | ❌ | ❌ | ❌ |
-| Beitragender | ❌ | ❌ | ❌ |
+| Team-Mitglied | ✅* | Nur mit Leserecht | ❌ |
+| Erstellende Person | ❌ | ❌ | ❌ |
+| Beitragende | ❌ | ❌ | ❌ |
 
-*Nur bei normaler Meldekreis-Sichtbarkeit
+\* Im klassischen Ablauf braucht das Team bei öffentlichen Meldungen in der Triage zusätzlich das entsprechende Bearbeitungsrecht.
 
 ### Meldung sehen (nach Status)
 
@@ -284,11 +315,11 @@ Jede Meldung hat eine eigene Klassifikation, die die Sichtbarkeit innerhalb des 
 | Benutzertyp | Öffentlich | Vertraulich | Geheim |
 |-------------|------------|-------------|--------|
 | issue_users | ❌ | ❌ | ❌ |
-| issue_admin (normal) | ✅ | ❌ | ❌ |
+| issue_admin (normal) | ✅ | ✅ | ❌ |
 | Meldekreis-Admin | ✅ | ✅ | ✅ |
 | Team-Mitglied | ✅ | ✅ | ❌ |
-| Ersteller | ✅ | ✅ | ❌ |
-| Beitragender | ✅ | ✅ | ✅ |
+| Erstellende Person | ✅ | ✅ | ❌ |
+| Beitragende | ✅ | ✅ | ✅ |
 
 #### Status: Akzeptiert oder höher
 
@@ -297,17 +328,17 @@ Jede Meldung hat eine eigene Klassifikation, die die Sichtbarkeit innerhalb des 
 | issue_users | ✅ | ❌ | ❌ |
 | issue_admin | ✅ | ❌ | ❌ |
 | Meldekreis-Admin | ✅ | ✅ | ✅ |
-| Team-Mitglied | ✅ | ✅ | ❌ |
-| Ersteller | ✅ | ✅ | ❌ |
-| Beitragender | ✅ | ✅ | ✅ |
+| Team-Mitglied | ✅ | ❌ | ❌ |
+| Erstellende Person | ✅ | ✅ | ❌ |
+| Beitragende | ✅ | ✅ | ✅ |
 
 ## Beitragende (Contributors)
 
-Beitragende sind Benutzer, die aktiv an einer Meldung mitgearbeitet haben.
+Beitragende sind Benutzende, die aktiv an einer Meldung mitgearbeitet haben.
 
 ### Automatisches Hinzufügen
 
-Benutzer werden automatisch als Beitragende hinzugefügt, wenn sie:
+Benutzende werden automatisch als Beitragende hinzugefügt, wenn sie:
 
 - Die Meldung erstellen (ausser bei geheimen Meldungen)
 - Einen Kommentar hinzufügen
@@ -315,7 +346,7 @@ Benutzer werden automatisch als Beitragende hinzugefügt, wenn sie:
 
 ### Rechte von Beitragenden
 
-- Können die Meldung immer sehen (auch bei vertraulicher Klassifikation)
+- Können die Meldung grundsätzlich lesen. Eigene Status können den Zugriff weiter einschränken.
 - Erhalten Benachrichtigungen bei Änderungen
 - Bei geheimen Meldungen: Nur wenn explizit hinzugefügt
 
@@ -323,14 +354,14 @@ Benutzer werden automatisch als Beitragende hinzugefügt, wenn sie:
 
 ### Szenario 1: Internes Verbesserungsvorschläge
 
-**Anforderung:** Alle Mitarbeiter können Vorschläge einreichen, alle können genehmigte sehen.
+**Anforderung:** Alle Mitarbeitenden können Vorschläge einreichen, alle können genehmigte sehen.
 
 **Konfiguration:**
 
 - Meldekreis-Sichtbarkeit: **Normal**
 - Initiale Klassifikation: **Öffentlich**
 - Admins: Qualitätsmanagement-Team
-- Team: Abteilungsleiter
+- Team: Abteilungsleitungen
 
 ### Szenario 2: Kundenreklamationen
 
@@ -342,7 +373,7 @@ Benutzer werden automatisch als Beitragende hinzugefügt, wenn sie:
 - Öffentliches Formular: **Aktiviert**
 - Externe Beitragende: **Aktiviert**
 - Admins: Service-Leitung
-- Team: Service-Mitarbeiter
+- Team: Mitarbeitende im Service
 
 ### Szenario 3: Whistleblowing-Kanal
 
@@ -366,7 +397,7 @@ Benutzer werden automatisch als Beitragende hinzugefügt, wenn sie:
 - Beteiligte Orgunits: Betroffene Abteilungen
 - "Können Übersicht sehen": **Deaktiviert**
 - Admins: IT-Leitung
-- Team: IT-Support-Mitarbeiter
+- Team: Mitarbeitende im IT-Support
 
 ## Best Practices
 

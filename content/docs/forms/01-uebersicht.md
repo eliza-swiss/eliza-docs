@@ -13,9 +13,9 @@ tags:
 
 Das Forms-Modul in ELIZA ist dein Werkzeug für die Erstellung, Verwaltung und Auswertung von Formularen und Befragungen. Du kannst damit:
 
-- **Formulare erstellen** für Mitarbeiterbefragungen, Kundenfeedback, Audits und mehr
+- **Formulare erstellen** für Befragungen der Mitarbeitenden, Kundenfeedback, Audits und mehr
 - **Quizze gestalten** für Schulungen und Wissenstests
-- **Benutzer einladen** und Fristen setzen
+- **Benutzende einladen** und Fristen setzen
 - **Antworten sammeln** und auswerten
 - **Vorlagen wiederverwenden** für wiederkehrende Befragungen
 
@@ -29,7 +29,7 @@ Organisiere deine Formulare und Vorlagen in Ordnern mit flexiblen Berechtigungen
 
 - **Öffentlich**: Für alle sichtbar
 - **Geschützt**: Nur für Team-Mitglieder
-- **Privat**: Nur für Administratoren
+- **Privat**: Nur für Admins
 
 ### 📋 Formular-Vorlagen
 
@@ -40,11 +40,11 @@ Gestalte Vorlagen für wiederkehrende Befragungen:
 - Folgeformulare, um je nach Antwort in einem passenden Formular weiterzufahren
 - Verschiedene Layouts (volle Breite, halbe Breite, Drittel)
 
-### ✉️ Benutzer einladen
+### ✉️ Benutzende einladen
 
-Lade gezielt Benutzer zum Ausfüllen von Formularen ein:
+Lade gezielt Benutzende zum Ausfüllen von Formularen ein:
 
-- Mehrere Benutzer gleichzeitig einladen
+- Mehrere Benutzende gleichzeitig einladen
 - Fristen (Deadlines) setzen
 - Bearbeitungsstand überwachen
 - Überfällige Einladungen erkennen
@@ -79,7 +79,7 @@ Werte die Antworten aus:
 ## Für wen ist das Forms-Modul?
 
 ### 👥 Personalwesen (HR)
-- Mitarbeiterbefragungen
+- Befragungen der Mitarbeitenden
 - Onboarding-Formulare
 - Schulungstests
 - 360-Grad-Feedback
@@ -97,7 +97,7 @@ Werte die Antworten aus:
 - Trainingsmaterialien
 
 ### 👨‍💼 Management
-- Mitarbeiterbeurteilungen
+- Beurteilungen der Mitarbeitenden
 - Projektbewertungen
 - Strategieworkshops
 - Team-Feedback
@@ -106,8 +106,8 @@ Werte die Antworten aus:
 
 1. **Ordner erstellen**: Organisiere deine Formulare in Ordnern
 2. **Vorlage gestalten**: Erstelle eine Vorlage mit Fragen
-3. **Benutzer einladen**: Lade Benutzer ein und setze optional eine Frist
-4. **Ausfüllen lassen**: Eingeladene Benutzer füllen das Formular aus
+3. **Benutzende einladen**: Lade Benutzende ein und setze optional eine Frist
+4. **Ausfüllen lassen**: Eingeladene Benutzende füllen das Formular aus
 5. **Auswerten**: Schaue dir die Antworten an und werte sie aus
 
 ## Navigation im Modul
@@ -127,11 +127,11 @@ Das Forms-Modul findest du im Hauptmenü unter **Formulare**. Von dort aus kanns
 
 2. EINLADUNG
    ↓
-   Benutzer einladen → Frist setzen → Status überwachen
+   Benutzende einladen → Frist setzen → Status überwachen
 
 3. DURCHFÜHRUNG
    ↓
-   Benutzer füllen Formular aus → Fortschritt verfolgen
+   Benutzende füllen Formular aus → Fortschritt verfolgen
 
 4. AUSWERTUNG
    ↓
@@ -144,22 +144,23 @@ Wer was darf, ergibt sich aus dem Link, der Sicherheitsstufe des Ordners und den
 
 | Was | Wer |
 |---|---|
-| Aktives Formular über internen Link ausfüllen | jede angemeldete Person |
+| Aktives Formular ohne Meldeaktion über internen Link ausfüllen | jede angemeldete Person |
 | Formular über öffentlichen Link ausfüllen | jede Person, wenn «Öffentlich ausfüllbar» an ist |
-| Formular ausfüllen, das eine Meldung erstellt | angemeldete Personen mit dem Melderecht im Ziel-Meldekreis (öffentliche Meldeformulare bleiben offen) |
+| Internes Meldeformular ausfüllen | angemeldete Personen mit Melderecht in allen Meldekreisen, in denen das Formular eine Meldung erstellt |
 | Ordner und Vorlagen sehen | nach Sicherheitsstufe des Ordners (Öffentlich: alle Angemeldeten; Geschützt/Vertraulich: Admin-Team, Team, Funktionen, Organisationseinheiten) |
-| Vorlagen bearbeiten | Admin-Team des Ordners, Ersteller:in, Gruppe «Formulare (Admin)» |
+| Vorlagen bearbeiten | Admin-Team des Ordners, erstellende Person, Gruppe «Formulare (Admin)» |
+| Meldeformular für geschützte oder vertrauliche Meldekreise bearbeiten oder auswerten | Personen mit Bearbeitungsrecht an der Vorlage und einem Admin-Eintrag in jedem geschützten oder vertraulichen Ziel-Meldekreis |
 | Ordner, Vorlagen und Gruppen administrieren | Gruppe «Formulare (Admin)» |
 
 Ausfüllen geht nur, solange das Formular aktiv und gültig ist. Entwürfe, archivierte und abgelaufene Formulare lassen sich auch über alte Links nicht mehr ausfüllen. Die Gruppe «Formulare (Vorlagen lesen)» ist dafür nicht nötig.
 
-Dein Administrator kann dir die Gruppen zuweisen.
+Die Administration kann dir die Gruppen zuweisen.
 
 ## Nächste Schritte
 
 - [Arbeiten mit Ordnern]({{< ref "02-ordner" >}})
 - [Vorlagen erstellen]({{< ref "04-vorlagen" >}})
-- [Benutzer einladen]({{< ref "12-benutzer-einladen" >}})
+- [Benutzende einladen]({{< ref "12-benutzer-einladen" >}})
 - [Formulare ausfüllen]({{< ref "05-formulare-ausfuellen" >}})
 - [Quiz-Modus verwenden]({{< ref "06-quiz" >}})
 - [Alle Fragetypen im Überblick]({{< ref "08-fragetypen" >}})

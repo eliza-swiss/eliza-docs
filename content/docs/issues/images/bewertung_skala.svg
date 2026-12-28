@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 395" width="800" height="395" role="img" aria-labelledby="title desc" font-family="Roboto, Arial, sans-serif" fill="#37474f" font-size="20">
+  <title id="title">Die Dringlichkeit einer Meldung ändern</title>
+  <desc id="desc">In der Meldung ist Gering gespeichert. Mittel ist neu ausgewählt. Klicke auf Bewertung speichern, um die neue Stufe zu übernehmen.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".14"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#ff9800"/>
+    </marker>
+  </defs>
+  <rect width="800" height="395" fill="#f5f5f5"/>
+  <rect width="800" height="48" fill="#424242"/>
+  <text x="24" y="31" fill="#fff">Meldungen  ›  IT-Support  ›  IT-24</text>
+  <text x="776" y="30" text-anchor="end" font-size="16" fill="#eee">Schematische Ansicht</text>
+  <rect x="20" y="68" width="760" height="211" rx="13" fill="#fff" filter="url(#shadow)"/>
+  <path fill="#78909c" fill-rule="evenodd" d="M45 91h24v24H45zM50 102v9h3v-9zm6-7v16h3V95zm6 10v6h3v-6z"/>
+  <text x="82" y="111" font-size="23" font-weight="600">Dringlichkeit</text>
+  <rect x="242" y="86" width="111" height="35" rx="17.5" fill="#f5f5f5" stroke="#eee"/>
+  <path d="M259 89a15 15 0 0 0 0 29" fill="none" stroke="#26845d" stroke-width="6" stroke-linecap="round"/>
+  <text x="299" y="110" text-anchor="middle" font-size="19" fill="#546e7a">Gering</text>
+  <path d="M732 109l8-8 8 8M732 237l8 8 8-8" fill="none" stroke="#78909c" stroke-width="3"/>
+  <rect x="178" y="143" width="135" height="51" rx="9" fill="#e3f2fd"/>
+  <g stroke-width="3" fill="none">
+    <circle cx="59" cy="168" r="11" stroke="#26845d"/>
+    <circle cx="200" cy="168" r="11" stroke="#de8a0a" fill="#de8a0a"/>
+    <circle cx="352" cy="168" r="11" stroke="#c73842"/>
+  </g>
+  <g font-size="22">
+    <text x="81" y="176">Gering</text>
+    <text x="222" y="176" font-weight="600">Mittel</text>
+    <text x="374" y="176">Hoch</text>
+  </g>
+  <rect x="493" y="143" width="260" height="51" rx="11" fill="#1565c0"/>
+  <path transform="translate(509 156)" fill="#fff" fill-rule="evenodd" d="M2 2h16l5 5v16H2zM6 4v7h12V4zM12.5 14a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7"/>
+  <text x="543" y="175" font-weight="600" fill="#fff" font-size="19">Bewertung speichern</text>
+  <path d="M45 212H753" stroke="#dfe5e7"/>
+  <g stroke="#78909c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 240a11 11 0 1 1 3 10M42 236l5 5 5-5M58 236v6l5 3"/>
+  </g>
+  <text x="82" y="250" fill="#607d8b">Verlauf (1)</text>
+  <rect x="40" y="306" width="720" height="66" rx="10" fill="#fff3e0" stroke="#ff9800"/>
+  <text x="61" y="347" font-size="21">Erst beim Speichern änderst du die Stufe von Gering auf Mittel.</text>
+  <path d="M624 306V202" stroke="#ff9800" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+</svg>
