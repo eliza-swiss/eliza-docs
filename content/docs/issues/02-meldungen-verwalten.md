@@ -8,6 +8,8 @@ tags:
   - "status"
   - "workflow"
   - "kommentare"
+  - "bewertung"
+  - "verlauf"
 ---
 
 
@@ -17,13 +19,13 @@ In diesem Kapitel lernst du alle Funktionen rund um die Verwaltung von Meldungen
 
 ## Meldung erstellen
 
-### Standard-Erfassung (angemeldete Benutzer)
+### Standard-Erfassung (angemeldete Benutzende)
 
 **Schritt 1: Zum Meldekreis navigieren**
 
 1. Öffne das Meldungen-Dashboard
 2. Klicke auf den gewünschten Meldekreis
-3. Klicke auf **"Neue Meldung"**
+3. Wähle im Portal **Meldung erfassen** oder im Kanban **+ Meldung**. Wähle bei mehreren Formularen den passenden Eintrag.
 
 **Schritt 2: Pflichtfelder ausfüllen**
 
@@ -50,17 +52,17 @@ In diesem Kapitel lernst du alle Funktionen rund um die Verwaltung von Meldungen
 
 **Schritt 5: Speichern**
 
-Klicke auf **"Speichern"** um die Meldung zu erstellen.
+Wähle je nach Formular **Speichern** oder **Hinzufügen**, um die Meldung zu erstellen.
 
 ### Anonyme Meldungen
 
 Wenn der Meldekreis anonyme Meldungen erlaubt:
 
 1. Aktiviere die Checkbox **"Anonyme Meldung"**
-2. Deine Identität wird nicht mit der Meldung verknüpft
+2. Dein Benutzerkonto wird nicht mit der Meldung verknüpft
 3. Kontaktdaten können trotzdem optional angegeben werden
 
-> **⚠️ Wichtig:** Bei anonymen Meldungen kannst du nicht mehr auf die Meldung zugreifen, nachdem du sie erstellt hast – es sei denn, du gibst eine E-Mail-Adresse an.
+> Bei einer anonymen Meldung können Text, Dateien und freiwillige Kontaktangaben trotzdem Rückschlüsse auf dich erlauben. Eine E-Mail-Adresse allein verschafft dir keinen Zugriff auf eine geheime Meldung.
 
 ### Öffentliche Formulare (ohne Anmeldung)
 
@@ -69,7 +71,7 @@ Einige Meldekreise bieten öffentliche Formulare an, die ohne ELIZA-Anmeldung zu
 1. Rufe den Link zum öffentlichen Formular auf
 2. Fülle die Pflichtfelder aus
 3. Gib eine E-Mail-Adresse an (falls erforderlich)
-4. Du erhältst per E-Mail einen Link zum Nachverfolgen
+4. Prüfe die Bestätigung. Ob du einen Link zur Nachverfolgung erhältst, hängt von der Konfiguration ab.
 
 > **💡 Tipp:** Öffentliche Formulare eignen sich besonders für Kundenreklamationen oder Feedback von externen Personen.
 
@@ -101,7 +103,7 @@ Im Seitenbereich findest du:
 |-------------|-------------|
 | **Meldekreis** | Zugehöriger Meldekreis |
 | **Erstellt am** | Erstellungsdatum |
-| **Erstellt von** | Ersteller (falls nicht anonym) |
+| **Erstellt von** | Erstellende Person (falls nicht anonym) |
 | **Zuständig** | Aktuell zuständige Person |
 | **Frist** | Bearbeitungsfrist |
 | **Ereignisdatum** | Wann das Ereignis stattfand |
@@ -113,6 +115,55 @@ Der Kommentarbereich zeigt den gesamten Verlauf:
 - Alle Kommentare chronologisch
 - Systemkommentare (Statusänderungen, Zuweisungen)
 - Angehängte Dateien
+
+## Eine Meldung bewerten
+
+Öffne eine Meldung im Kanban-Board oder auf der Detailseite. Die Überschrift der Bewertung richtet sich nach dem Meldekreis. Sie kann zum Beispiel **Dringlichkeit** oder **Risiko** heissen. Daneben steht die gespeicherte Stufe oder **Unbewertet**.
+
+Klappe den Abschnitt mit der Bewertung auf. Je nach Einstellung siehst du eine der beiden Varianten.
+
+- Bei einer **einfachen Skala** wählst du eine Stufe, zum Beispiel **Mittel**.
+- Bei einer **Matrix** wählst du je einen Wert für beide Fragen. Prüfe die Stufe, die ELIZA für diese Kombination anzeigt.
+
+Klicke auf **Bewertung speichern**. Die neue Stufe erscheint im Kopf der Bewertung. Der Bearbeitungsstatus der Meldung bleibt gleich.
+
+![Im Dialog ist die Dringlichkeit Mittel ausgewählt. Rechts speicherst du die Bewertung.](/docs/issues/images/bewertung_skala.svg "Dringlichkeit einer Meldung ändern")
+
+### Frühere Bewertungen nachlesen
+
+Öffne **Verlauf** unter der Auswahl. Die neueste Bewertung steht oben. Du siehst Zeitpunkt, Person, Stufe und Version der Bewertung. Bei einer Matrix siehst du auch beide gewählten Werte.
+
+Ein Strich anstelle des Namens bedeutet, dass das Benutzerkonto nicht mehr verfügbar ist. Die Bewertung bleibt erhalten.
+
+**Warum steht hier «Unbewertet», obwohl der Verlauf Einträge enthält?** Wenn der Meldekreis von einer Matrix zu einer Skala wechselt, bleiben die früheren Risikowerte im Verlauf. Wähle die Dringlichkeit neu. Dasselbe gilt beim Wechsel von der Skala zur Matrix.
+
+### Meldungen nach Stufe filtern
+
+Wähle im Kanban-Board oder unter **Liste** im Bewertungsfilter eine Stufe. Der Filter trägt denselben Namen wie die Bewertung, zum Beispiel **Risiko**.
+
+- Mit **Unbewertet** findest du Meldungen, die noch eine Einstufung brauchen.
+- Mit **Hoch** siehst du die entsprechend eingestuften Meldungen, sofern dein Meldekreis diese Stufe verwendet.
+- Mit **Alle** hebst du den Bewertungsfilter auf. Andere Filter bleiben aktiv.
+
+Ein gespeicherter Link findet auch nach einer Änderung von Namen oder Farben alle Meldungen der gewählten Stufe. Nach einer Änderung der Matrixzuordnung bleiben frühere Ergebnisse über die jeweilige Version auswählbar. Zeigt der Filter **Ungültige Auswahl**, wähle eine aktuelle Stufe oder **Alle**.
+
+Fehlt die Bewertung? Prüfe, ob der Meldekreis eine [Bewertung verwendet]({{< ref "03-meldekreise-verwalten" >}}) und ob du die [Meldung bearbeiten darfst]({{< ref "04-berechtigungskonzept" >}}).
+
+### Bewertungen im Meldekreis auswerten
+
+Öffne im Meldekreis den Reiter **Bewertung**. Er erscheint bei einer aktiven Matrix oder Skala, wenn du den Meldekreis bearbeiten und Meldungen ansehen darfst. Die Auswertung zählt jede nicht archivierte Meldung, die du bearbeiten darfst, genau einmal. Im Kanban kannst du weiterhin nach Bewertung filtern.
+
+- Bei einer **Matrix** zeigt die **Heatmap** die Anzahl Meldungen pro Wertepaar. Klicke zum Beispiel in der Zeile **Hoch** auf die Zahl in der Spalte **Möglich**. Die ausgewählte Zelle erhält einen Rahmen. Darunter siehst du die passenden Meldungen mit Status und Erfassungsdatum. Bei mehr als zehn Treffern blätterst du mit den Pfeilen weiter. Klicke auf einen Titel, um die Meldung im Dialog zu öffnen. Wenn du den Dialog schliesst, bleiben deine Filter und die ausgewählte Zelle erhalten. Hast du die Bewertung geändert, siehst du die aktualisierten Zahlen und Treffer.
+- Bei einer **einfachen Skala** öffnest du mit einem Klick auf einen Balken die Meldungen dieser Stufe.
+- **Unbewertet** führt zu den Meldungen, für die noch eine Bewertung fehlt.
+
+Bei einer einfachen Skala siehst du die Verteilung zusätzlich im Kanban. Klicke auf die Überschrift, um sie einzuklappen. Dein Browser merkt sich die Einstellung für dein Konto und diesen Meldekreis.
+
+Unter **Bewertung** kannst du die Auswertung nach Erfassungsdatum, Status und Kategorie eingrenzen. Wähle **Filtern** und klicke auf eine Zelle oder einen Balken. Bei der Heatmap öffnest du über **Liste** neben den Treffern die vollständige Meldungsliste. Die Meldungsliste und ihr Excel-Export übernehmen deine Auswahl. **Zurücksetzen** hebt die Filter in der Auswertung auf.
+
+In der Liste kannst du die Treffer mit der Suche, der Zuständigkeit und der Frist weiter eingrenzen. Wählst du beim Status **Alle**, bleiben die Bewertung und die übrigen Filter erhalten. Du siehst dann alle passenden, nicht archivierten Meldungen. Beide Excel-Links exportieren alle gefilterten Treffer, auch wenn du erst die erste Seite geladen hast.
+
+Eine neue Farbe oder Bezeichnung gilt auch für die Übersicht. Hat sich die Zuordnung der Stufen in der Matrix geändert, siehst du getrennte Auswertungen mit Versionsnummern. Die Zahl in einer Zelle ist die Anzahl der Meldungen. Die Wiederholungswahrscheinlichkeit schätzt dein Team bei der Bewertung selbst ein.
 
 ## Status-Workflow
 
@@ -163,7 +214,7 @@ Meldungen durchlaufen einen definierten Workflow:
 
 ### Status ändern
 
-Als Bearbeiter kannst du den Status ändern:
+Wenn du die Meldung bearbeitest, kannst du den Status ändern:
 
 1. Öffne die Meldung
 2. Im Bereich **"Aktion"** siehst du verfügbare Statusübergänge
@@ -186,7 +237,7 @@ Eine abgeschlossene oder zurückgewiesene Meldung kann wieder geöffnet werden:
 
 ### Grunddaten ändern
 
-Als Bearbeiter kannst du die Meldungsdetails anpassen:
+Wenn du die Meldung bearbeitest, kannst du die Meldungsdetails anpassen:
 
 1. Öffne die Meldung
 2. Klicke auf **"Bearbeiten"** (Stift-Icon)
@@ -226,7 +277,7 @@ Als Bearbeiter kannst du die Meldungsdetails anpassen:
 Interne Kommentare sind nur für Admins und Team-Mitglieder des Meldekreises sichtbar:
 
 - Nutze sie für vertrauliche Notizen
-- Ersteller der Meldung sehen interne Kommentare nicht
+- Wer die Meldung erstellt hat, sieht interne Kommentare nicht
 - Externe Beteiligte erhalten keine Benachrichtigung
 
 > **💡 Tipp:** Interne Kommentare eignen sich für Rücksprachen im Team, bevor eine offizielle Antwort erfolgt.
@@ -252,13 +303,13 @@ Du kannst Dateien sowohl bei der Erstellung als auch in Kommentaren anhängen:
 
 Beim Kommentieren kannst du auswählen, wer benachrichtigt wird:
 
-- **Interne Benutzer**: Admins, Team-Mitglieder, Beitragende
-- **Externer Benutzer**: Kontaktperson der Meldung (falls E-Mail vorhanden)
+- **Interne Benutzende**: Admins, Team-Mitglieder, Beitragende
+- **Externe Person**: Kontaktperson der Meldung (falls E-Mail vorhanden)
 
 Die Checkbox-Liste zeigt:
 
-- 👁️ = Benutzer kann die Meldung aktuell einsehen
-- 🚫 = Benutzer kann die Meldung erst nach Statusänderung sehen
+- 👁️ = Benutzerkonto kann die Meldung aktuell einsehen
+- 🚫 = Benutzerkonto kann die Meldung erst nach Statusänderung sehen
 
 ### Meldungen abonnieren (Favoriten-Stern)
 
@@ -277,16 +328,16 @@ Das Umschalten funktioniert ohne Neuladen der Seite. Die Meldung erscheint zusä
 
 Das hängt vom Modus des Meldekreises ab (Schalter «Automatische E-Mails an alle Beteiligten versenden», siehe [Meldekreise verwalten]({{< ref "03-meldekreise-verwalten" >}})):
 
-| Empfänger | Schalter aktiviert | Schalter deaktiviert |
+| An | Schalter aktiviert | Schalter deaktiviert |
 | --- | :---: | :---: |
 | Zugewiesene Person | ✓ | ✓ |
-| Ausgewählte Empfänger der Antwort | ✓ | ✓ |
-| ⭐ Favoriten-Abonnenten | ✓ | ✓ |
+| Bei der Antwort ausgewählte Personen | ✓ | ✓ |
+| ⭐ Alle mit Favoriten-Abo | ✓ | ✓ |
 | Admins des Meldekreises | ✓ | – |
 | Alle Beitragenden | ✓ | – |
 | Zentrale Benachrichtigungs-E-Mail | ✓ | – |
 
-> **💡 Hinweis:** Als ELIZA-Benutzer erhältst du Benachrichtigungen direkt im Dashboard (Glocke). Direkte E-Mails gehen nur an externe Adressen. Ob du zusätzlich E-Mails erhältst, steuerst du in deinen persönlichen Einstellungen mit «Benachrichtigungen per E-Mail erhalten».
+> **💡 Hinweis:** Mit einem ELIZA-Benutzerkonto erhältst du Benachrichtigungen direkt im Dashboard (Glocke). Direkte E-Mails gehen nur an externe Adressen. Ob du zusätzlich E-Mails erhältst, steuerst du in deinen persönlichen Einstellungen mit «Benachrichtigungen per E-Mail erhalten».
 
 ## Zuständigkeit und Fristen
 
@@ -297,7 +348,7 @@ Das hängt vom Modus des Meldekreises ab (Schalter «Automatische E-Mails an all
 3. Nur Admins und Team-Mitglieder des Meldekreises stehen zur Auswahl
 4. Speichere die Änderung
 
-Der zuständige Benutzer:
+Die zuständige Person:
 
 - Erhält eine Benachrichtigung
 - Sieht die Meldung unter "Mir zugewiesen"
@@ -336,10 +387,11 @@ Du kannst Meldungen zwischen Meldekreisen verschieben:
 ### Was passiert beim Verschieben?
 
 - Die Meldung erhält eine **neue Laufnummer** im Ziel-Meldekreis
+- Die bisherige Bewertung und ihr Verlauf sind im Ziel-Meldekreis verborgen. Wenn dort eine Bewertung aktiv ist, stufst du die Meldung neu ein.
 - Der **Status wird auf "Neu" zurückgesetzt**
 - Ein **Systemkommentar** dokumentiert die Verschiebung
 - Labels werden bei Bedarf im Ziel-Meldekreis **neu erstellt**
-- Falls der zuständige Benutzer nicht im Ziel-Meldekreis berechtigt ist, wird die **Zuständigkeit entfernt**
+- Falls die zuständige Person nicht im Ziel-Meldekreis berechtigt ist, wird die **Zuständigkeit entfernt**
 
 > **⚠️ Wichtig:** Eine Verschiebung in einen Meldekreis mit niedrigerer Sichtbarkeit ist nicht möglich (z.B. von "geschützt" nach "normal").
 

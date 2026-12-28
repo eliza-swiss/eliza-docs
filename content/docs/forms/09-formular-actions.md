@@ -16,7 +16,7 @@ Formular-Actions ermöglichen es, automatisierte Aktionen auszuführen, wenn ein
 ### Hauptfunktionen
 
 - ✅ **Automatische Meldungserstellung** - Erstelle automatisch Meldungen in Meldekreisen
-- ✅ **E-Mail-Benachrichtigungen** - Sende automatisch E-Mails an Ausfüllende, Administratoren oder definierte Empfänger
+- ✅ **E-Mail-Benachrichtigungen** - Sende automatisch E-Mails an Ausfüllende, Admins oder weitere Personen
 - 🔗 **Webhook-Integration** (geplant) - Integriere externe Systeme
 - 📋 **Kontrollen bei Massnahmen** (geplant) - Erstelle automatisch Kontrollen
 - 🔄 **Workflow-Automatisierung** - Reduziere manuelle Arbeit
@@ -39,27 +39,27 @@ Erstellt automatisch eine Meldung in einem Meldekreis, wenn ein Formular einen b
 
 ### 2. E-Mail versenden
 
-Sendet automatisch E-Mails an definierte Empfänger, wenn ein Formular einen bestimmten Status erreicht.
+Sendet automatisch E-Mails an definierte Personen, wenn ein Formular einen bestimmten Status erreicht.
 
-**Empfänger-Optionen:**
+**Optionen für «An»:**
 
 | Option | Beschreibung |
 |--------|--------------|
 | **An Ausfüllenden** | E-Mail an die Person, die das Formular ausgefüllt hat |
-| **An Administratoren** | E-Mail an alle Formular-Administratoren (siehe Tab "Administratoren") |
-| **Zusätzliche Empfänger** | Frei wählbare Benutzer aus dem System |
+| **An Admins** | E-Mail an alle Formular-Admins (siehe Tab "Admins") |
+| **Zusätzlich an** | Frei wählbare Benutzende aus dem System |
 
 **Konfiguration:**
 
 - **Betreff für Ausfüllenden**: E-Mail-Betreff mit Platzhaltern
 - **Nachricht für Ausfüllenden**: E-Mail-Text mit Platzhaltern
-- **Betreff für Administratoren**: Separater Betreff für Admin-E-Mails
-- **Nachricht für Administratoren**: Separater Text für Admin-E-Mails
+- **Betreff für Admins**: Separater Betreff für Admin-E-Mails
+- **Nachricht für Admins**: Separater Text für Admin-E-Mails
 
 **Anwendungsbeispiele:**
 
-- Bestätigungs-E-Mail an den Ausfüllenden nach Formulareingang
-- Benachrichtigung der Abteilungsleiter bei neuen Anträgen
+- Bestätigungs-E-Mail an die ausfüllende Person nach Formulareingang
+- Benachrichtigung der Abteilungsleitung bei neuen Anträgen
 - Eskalations-E-Mail bei kritischen Meldungen
 
 ### 3. Webhook aufrufen (in Planung)
@@ -94,7 +94,7 @@ Fügt automatisch eine Kontrolle zu einer bestehenden Massnahme hinzu.
 
 Im Tab "Formularaktionen" siehst du alle konfigurierten Actions in einer übersichtlichen Tabelle:
 
-| Sortieren | Action-Typ | Auslöser | Ziel / Empfänger | Status | Aktionen |
+| Sortieren | Action-Typ | Auslöser | Ziel / An | Status | Aktionen |
 |-----------|------------|----------|------------------|--------|----------|
 | ⋮⋮ | Meldung erstellen | Abgeschlossen | [SAMPLE] Personalabteilung | Aktiv | 👁️ ✏️ 📋 🗑️ |
 | ⋮⋮ | E-Mail senden | Abgeschlossen | 👤 Ausfüllender 👥 Hugo Boss | Aktiv | 👁️ ✏️ 📋 🗑️ |
@@ -107,11 +107,11 @@ Im Tab "Formularaktionen" siehst du alle konfigurierten Actions in einer übersi
 - **📋 Duplizieren**: Erstelle eine Kopie der Action
 - **🗑️ Löschen**: Entferne die Action
 
-**Empfänger-Anzeige bei E-Mail-Actions:**
+**Anzeige «An» bei E-Mail-Actions:**
 
-- **👤 Ausfüllender**: E-Mail geht an den Formular-Ausfüller
-- **👥 Name**: E-Mail geht an Administratoren oder zusätzliche Empfänger
-- **⚠️ Keine Admins**: Warnung wenn "An Admins" aktiviert aber keine Administratoren definiert sind
+- **👤 Ausfüllender**: E-Mail geht an die Person, die das Formular ausgefüllt hat
+- **👥 Name**: E-Mail geht an Admins oder weitere ausgewählte Personen
+- **⚠️ Keine Admins**: Warnung wenn "An Admins" aktiviert aber keine Admins definiert sind
 
 ## Action konfigurieren
 
@@ -145,13 +145,19 @@ Im Tab "Formularaktionen" siehst du alle konfigurierten Actions in einer übersi
 **Meldekreis**
 - Wähle den Ziel-Meldekreis aus dem Dropdown
 - Nur freigegebene Meldekreise werden angezeigt
-- Der ausfüllende Benutzer benötigt die Berechtigung, Meldungen in diesem Meldekreis zu erstellen
+- Für ein internes Meldeformular brauchst du das Melderecht in allen Meldekreisen, in denen das Formular eine Meldung erstellt. Öffentlich freigegebene Meldeformulare kannst du auch ohne Anmeldung einreichen.
+
+**Wer darf das Meldeformular bearbeiten und auswerten?**
+
+Prüfe bei jeder Aktion **Meldung erstellen**, ob der Ziel-Meldekreis **Geschützt** oder **Vertraulich** ist. Für die Bearbeitung der Vorlage und die Auswertung brauchst du neben den üblichen Formularrechten einen Admin-Eintrag in jedem dieser Meldekreise. Das gilt auch für ELIZA-Superadmins und für pausierte Aktionen.
+
+Beispiel aus dem CIRS – Ein Formular erstellt Meldungen in den vertraulichen Meldekreisen «Akutklinik» und «Rehabilitation». Bist du nur in der Akutklinik als Admin eingetragen, kannst du das gemeinsame Formular weder bearbeiten noch auswerten. Das bleibt so, wenn die Aktion für die Rehabilitation pausiert.
 
 **Meldungs-Titel Template**
 - Definiere den Titel der automatisch erstellten Meldung
 - Verwende Platzhalter für dynamische Inhalte
 - Beispiel: `Formular: {form_title}`
-- **Tipp:** Mit `{feld:Fragetext}` übernimmst du den vom Benutzer eingegebenen Wert eines Formularfelds direkt in den Titel. So wird jede Meldung sprechend (z.B. ergibt `{feld:Titel}` als Titel genau das, was der Ausfüllende ins Feld «Titel» geschrieben hat) statt überall gleich zu heissen. Damit du die Schreibweise nicht von Hand eintippen musst, kannst du die Bausteine unterhalb des Feldes anklicken (siehe Abschnitt «Bausteine einfügen und Live-Vorschau» weiter unten).
+- **Tipp:** Mit `{feld:Fragetext}` übernimmst du den eingegebenen Wert eines Formularfelds direkt in den Titel. So wird jede Meldung sprechend (z.B. ergibt `{feld:Titel}` als Titel genau das, was die ausfüllende Person ins Feld «Titel» geschrieben hat) statt überall gleich zu heissen. Damit du die Schreibweise nicht von Hand eintippen musst, kannst du die Bausteine unterhalb des Feldes anklicken (siehe Abschnitt «Bausteine einfügen und Live-Vorschau» weiter unten).
 
 **Meldungs-Beschreibung Template**
 
@@ -161,20 +167,20 @@ Im Tab "Formularaktionen" siehst du alle konfigurierten Actions in einer übersi
 
 #### E-Mail versenden
 
-**Empfänger-Einstellungen:**
+**Einstellungen für «An»:**
 
 - **An Ausfüllenden senden**: E-Mail geht an die Person, die das Formular ausgefüllt hat
-- **An Administratoren senden**: E-Mail geht an alle Formular-Administratoren
-- **Zusätzliche Empfänger**: Wähle weitere Benutzer aus dem System
+- **E-Mail an Admins senden**: E-Mail geht an alle Formular-Admins
+- **Zusätzlich an**: Wähle weitere Benutzende aus dem System
 
-> **💡 Tipp:** Formular-Administratoren verwaltest du im Tab "Administratoren" der Formular-Vorlage.
+> **💡 Tipp:** Formular-Admins verwaltest du im Tab "Admins" der Formular-Vorlage.
 
 **E-Mail für Ausfüllenden:**
 
 - **Betreff**: z.B. `Dein Formular "{form_title}" wurde empfangen`
 - **Nachricht**: Bestätigungstext mit Platzhaltern
 
-**E-Mail für Administratoren:**
+**E-Mail für Admins:**
 
 - **Betreff**: z.B. `Neues Formular: {form_title}`
 - **Nachricht**: Informationstext für Admins mit Link zum Formular
@@ -195,10 +201,10 @@ Datum: {created_date}
 Bei Fragen wende dich an deine Ansprechperson.
 
 ---
-Betreff (Administratoren):
+Betreff (Admins):
 Neues Formular eingegangen: {form_title}
 
-Nachricht (Administratoren):
+Nachricht (Admins):
 Ein neues Formular wurde ausgefüllt.
 
 Formular: {form_title}
@@ -214,10 +220,10 @@ Du kannst folgende Platzhalter in Titel und Beschreibung verwenden:
 
 | Platzhalter | Beschreibung | Beispiel |
 |-------------|--------------|----------|
-| `{feld:Fragetext}` | **Der vom Benutzer eingegebene Wert eines Formularfelds.** Ersetze `Fragetext` durch den genauen Namen der Frage (Gross-/Kleinschreibung egal) | "Drucker im 2. Stock defekt" |
+| `{feld:Fragetext}` | **Der eingegebene Wert eines Formularfelds.** Ersetze `Fragetext` durch den genauen Namen der Frage (Gross-/Kleinschreibung egal) | "Drucker im 2. Stock defekt" |
 | `{form_title}` | Titel des ausgefüllten Formulars (Name der Vorlage) | "Kundenreklamation XY" |
 | `{template_description}` | Beschreibung der Vorlage | "Erfassung von Kundenreklamationen" |
-| `{user}` | Vollständiger Name des Benutzers | "Max Mustermann" |
+| `{user}` | Vollständiger Name aus dem Benutzerkonto | "Max Mustermann" |
 | `{email}` | E-Mail-Adresse aus den Kontaktangaben des Formulars | "max@example.com" |
 | `{created_date}` | Datum und Uhrzeit der Erstellung | "28.10.2025 14:30" |
 | `{form_url}` | Direkter Link zum Formular | "/forms/forms/123/detail/" |
@@ -252,7 +258,7 @@ Damit du dir die genaue Schreibweise der Platzhalter nicht merken musst, helfen 
 
 Unter dem Feld findest du eine Reihe anklickbarer Bausteine. Ein Klick fügt den passenden Platzhalter genau dort ein, wo dein Cursor gerade steht:
 
-- Je ein Baustein für die Standard-Platzhalter (z.B. **Formularname**, **Benutzer**, **Datum**, **E-Mail**)
+- Je ein Baustein für die Standard-Platzhalter (z.B. **Formularname**, **Benutzende**, **Datum**, **E-Mail**)
 - Je ein Baustein pro Formularfeld deiner Vorlage, beschriftet mit dem Feldnamen (z.B. **Titel**, **Beschreibung**)
 
 So vermeidest du Tippfehler und Verweise auf nicht existierende Felder. Den eingefügten Baustein kannst du beliebig mit eigenem Text kombinieren, zum Beispiel `[Helpdesk] {feld:Titel}`.
@@ -263,8 +269,8 @@ So vermeidest du Tippfehler und Verweise auf nicht existierende Felder. Den eing
 
 Unter den Bausteinen zeigt dir eine Vorschau laufend, wie das Ergebnis aussehen wird. Sie aktualisiert sich sofort, während du tippst oder einen Baustein anklickst:
 
-- Bekannte Werte werden mit Beispielen gefüllt: Der **Formularname** ist echt, **Benutzer** und **Datum** sind Beispielangaben.
-- Werte aus **Formularfeldern** werden als hervorgehobener Baustein angezeigt (z.B. «Titel»), weil sie bei jeder Meldung anders sind. So erkennst du auf einen Blick, welcher Teil fix ist und welcher pro Meldung durch die Eingabe des Benutzers ersetzt wird.
+- Bekannte Werte werden mit Beispielen gefüllt: Der **Formularname** ist echt, **Benutzende** und **Datum** sind Beispielangaben.
+- Werte aus **Formularfeldern** werden als hervorgehobener Baustein angezeigt (z.B. «Titel»), weil sie bei jeder Meldung anders sind. So erkennst du auf einen Blick, welcher Teil fix ist und welcher pro Meldung durch die Eingabe beim Ausfüllen ersetzt wird.
 
 > **💡 Tipp:** Die Vorschau hängt nicht davon ab, ob das Formular schon ausgefüllt wurde. Du siehst den Aufbau also bereits beim erstmaligen Einrichten.
 
@@ -281,7 +287,7 @@ Wenn ein Formular den konfigurierten Trigger-Status erreicht:
 1. **Suchen**: ELIZA sucht nach allen aktiven Actions für dieses Template
 2. **Filtern**: Nur Actions mit dem passenden `trigger_on_state` werden berücksichtigt
 3. **Sortieren**: Actions werden nach `list_order` sortiert
-4. **Prüfen**: Berechtigungen werden geprüft (z.B. darf der Benutzer Meldungen erstellen?)
+4. **Prüfen**: Berechtigungen werden geprüft (z.B. darf das Benutzerkonto Meldungen erstellen?)
 5. **Ausführen**: Jede Action wird der Reihe nach ausgeführt
 6. **Logging**: Alle Aktionen werden im Server-Log protokolliert
 
@@ -307,7 +313,7 @@ Du kannst mehrere Actions für ein Template definieren und so komplexe Workflows
 | 2 | Webhook | submitted | Notification an externes System |
 
 **Ablauf:**
-1. Benutzer sendet Sicherheitsmeldung ab
+1. Sicherheitsmeldung wird abgesendet
 2. Status wechselt zu "submitted"
 3. ELIZA führt alle 3 Actions der Reihe nach aus
 4. Sicherheitsteam erhält Meldung, E-Mail und externes System wird informiert
@@ -325,10 +331,10 @@ Um Formular-Actions zu erstellen und zu verwalten, benötigst du:
 
 ### Berechtigungen zur Ausführung
 
-Damit eine Action ausgeführt werden kann, muss der ausfüllende Benutzer die entsprechenden Berechtigungen haben:
+Damit eine Action ausgeführt werden kann, muss das Benutzerkonto, mit dem das Formular ausgefüllt wird, die entsprechenden Berechtigungen haben:
 
 **Für "Meldung erstellen":**
-- Berechtigung zum Erstellen von Meldungen im Ziel-Meldekreis
+- Bei internen Formularen brauchst du das Melderecht in den Ziel-Meldekreisen der aktiven Aktionen. Öffentliche Meldeformulare kannst du auch ohne Anmeldung einreichen.
 - Der Meldekreis muss im Status "freigegeben" sein
 
 **Für andere Action-Typen:**
@@ -354,30 +360,30 @@ Kundenreklamationen werden manuell in einem Formular erfasst und müssen dann ma
    - Beschreibung: `Kundenreklamation erfasst von {user} am {created_date}\n\n{form_url}`
 
 **Ergebnis**:
-- Sobald ein Mitarbeiter eine Reklamation ausfüllt und abschliesst, wird automatisch eine Q-Meldung erstellt
+- Sobald jemand aus dem Team eine Reklamation ausfüllt und abschliesst, wird automatisch eine Q-Meldung erstellt
 - Die Meldung enthält alle relevanten Informationen und einen Link zum Formular
 - Zeitersparnis und keine vergessenen Meldungen mehr
 
 ### Beispiel 2: Adressänderung mit Bestätigung und Admin-Benachrichtigung
 
 **Ausgangslage**:
-Mitarbeiter melden Adressänderungen über ein Formular. Die Personalabteilung soll benachrichtigt werden und der Mitarbeiter eine Bestätigung erhalten.
+Mitarbeitende melden Adressänderungen über ein Formular. Die Personalabteilung soll benachrichtigt werden und die meldende Person eine Bestätigung erhalten.
 
 **Lösung mit Formular-Actions:**
 
 1. **Formular-Template**: "Adressänderung"
-2. **Administratoren definieren**: Im Tab "Administratoren" die Personalabteilung hinzufügen
+2. **Admins definieren**: Im Tab "Admins" die Personalabteilung hinzufügen
 3. **Action-Konfiguration (E-Mail)**:
    - Action-Typ: "E-Mail senden"
    - Trigger: "completed" (bei Abschluss)
    - An Ausfüllenden: ✅ (Bestätigung)
-   - An Administratoren: ✅ (Personalabteilung)
+   - An Admins: ✅ (Personalabteilung)
    - Betreff (Ausfüllender): `Bestätigung: Deine Adressänderung`
    - Betreff (Admin): `Neue Adressänderung von {user}`
 
 **Ergebnis**:
 
-- Der Mitarbeiter erhält sofort eine Bestätigungs-E-Mail
+- Die meldende Person erhält sofort eine Bestätigungs-E-Mail
 - Die Personalabteilung wird automatisch informiert
 - Kein manuelles Weiterleiten oder Vergessen mehr
 
@@ -389,14 +395,14 @@ Compliance-Checks müssen regelmässig durchgeführt und bei Auffälligkeiten es
 **Lösung mit Formular-Actions:**
 
 1. **Formular-Template**: "Monatlicher Compliance-Check"
-2. **Administratoren**: Compliance-Officer als Administrator hinzufügen
+2. **Admins**: Compliance-Officer als Admin hinzufügen
 3. **Action 1** (bei Abschluss):
    - Action-Typ: "Meldung erstellen"
    - Meldekreis: "Compliance"
    - Titel: `Compliance-Check {created_date}`
 4. **Action 2** (bei Abschluss):
    - Action-Typ: "E-Mail versenden"
-   - An Administratoren: ✅
+   - An Admins: ✅
    - Betreff: `Compliance-Check abgeschlossen: {form_title}`
 
 **Ergebnis**:
@@ -408,22 +414,22 @@ Compliance-Checks müssen regelmässig durchgeführt und bei Auffälligkeiten es
 ### Beispiel 4: Schulungsfeedback sammeln
 
 **Ausgangslage**:
-Nach jeder Schulung soll Feedback gesammelt und an den Trainer weitergeleitet werden.
+Nach jeder Schulung soll Feedback gesammelt und an die Kursleitung weitergeleitet werden.
 
 **Lösung mit Formular-Actions:**
 
 1. **Formular-Template**: "Schulungsfeedback"
-2. **Administratoren**: Schulungsverantwortliche als Administrator hinzufügen
+2. **Admins**: Schulungsverantwortliche als Admins hinzufügen
 3. **Action-Konfiguration**:
    - Action-Typ: "E-Mail versenden"
    - Trigger: "submitted"
-   - An Administratoren: ✅
+   - An Admins: ✅
    - Betreff (Admin): `Neues Feedback für Schulung: {form_title}`
 
 **Ergebnis**:
 
 - Schulungsverantwortliche erhalten sofort das Feedback
-- Teilnehmer müssen nichts manuell versenden
+- Teilnehmende müssen nichts manuell versenden
 - Feedback wird automatisch archiviert
 
 ## Troubleshooting
@@ -441,9 +447,9 @@ Nach jeder Schulung soll Feedback gesammelt und an den Trainer weitergeleitet we
 **Lösung**: Prüfe und korrigiere den `trigger_on_state`
 
 #### 3. Fehlende Berechtigungen
-**Problem**: Der ausfüllende Benutzer darf keine Meldungen im Ziel-Meldekreis erstellen
+**Problem**: Das Benutzerkonto, mit dem das Formular ausgefüllt wird, darf keine Meldungen im Ziel-Meldekreis erstellen
 **Lösung**:
-- Prüfe die Berechtigungen des Benutzers
+- Prüfe die Berechtigungen des Benutzerkontos
 - Prüfe die Meldekreis-Einstellungen
 - Prüfe die Server-Logs für Details
 
@@ -485,9 +491,9 @@ INFO: Form 34 (state=completed): Found 0 active actions for trigger_on_state=com
 ```
 WARNING: Action 1 returned None (permission denied or error)
 ```
-→ Prüfe die Berechtigungen des ausfüllenden Benutzers
+→ Prüfe die Berechtigungen des Benutzerkontos, mit dem das Formular ausgefüllt wurde
 
-**Kontaktiere deinen Administrator**, wenn du keinen Zugriff auf die Server-Logs hast.
+**Kontaktiere die Administration**, wenn du keinen Zugriff auf die Server-Logs hast.
 
 ## Best Practices
 
@@ -530,9 +536,9 @@ Bei mehreren Actions:
 
 ### 5. Berechtigungen im Voraus klären
 
-- Stelle sicher, dass alle relevanten Benutzer die nötigen Berechtigungen haben
+- Stelle sicher, dass alle relevanten Benutzenden die nötigen Berechtigungen haben
 - Dokumentiere, welche Berechtigungen für welche Actions benötigt werden
-- Teste mit verschiedenen Benutzer-Rollen
+- Teste mit verschiedenen Rollen
 
 ### 6. Actions dokumentieren
 
@@ -589,4 +595,4 @@ Formular-Actions automatisieren wiederkehrende Aufgaben und sparen Zeit:
 
 ---
 
-**Hast du Fragen zu Formular-Actions? Kontaktiere deinen ELIZA-Administrator oder nutze das Feedback-Formular im Help-Modul.**
+**Hast du Fragen zu Formular-Actions? Kontaktiere die ELIZA-Administration oder nutze das Feedback-Formular im Help-Modul.**

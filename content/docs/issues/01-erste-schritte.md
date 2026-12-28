@@ -24,7 +24,7 @@ Das Meldungen-Modul erreichst du über die Hauptnavigation:
 2. Klicke in der linken Seitenleiste auf **"Meldungen"**
 3. Du gelangst automatisch zum Meldungen-Dashboard
 
-> **💡 Tipp:** Wenn du das Meldungen-Modul nicht siehst, fehlen dir möglicherweise die entsprechenden Berechtigungen. Wende dich an deinen Administrator.
+> **💡 Tipp:** Wenn du das Meldungen-Modul nicht siehst, fehlen dir möglicherweise die entsprechenden Berechtigungen. Wende dich an die Administration.
 
 ### Voraussetzungen
 
@@ -45,24 +45,21 @@ Das Dashboard zeigt:
 |---------|-------------|
 | **Meldekreis-Kacheln** | Alle Meldekreise, zu denen du Zugang hast |
 | **Offene Meldungen** | Anzahl der offenen Meldungen pro Meldekreis |
-| **Schnellzugriffe** | Links zu "Meine Meldungen" und "Mir zugewiesen" |
+| **Schnellzugriffe** | Links zu «Eingereicht von mir» und «Mir zugewiesen» |
 
 ### Meldekreis-Übersicht
 
-Jede Meldekreis-Kachel zeigt:
+Über den Titel der Kachel öffnest du je nach Berechtigung das Kanban oder das freigegebene Portal. Wer das Kanban sieht, kann dort über **Portal** wechseln. Die Kachel allein gibt dir keinen Zugang zu den einzelnen Meldungen.
 
-- **Titel** des Meldekreises
-- **Beschreibung** (falls vorhanden)
-- **Anzahl offener Meldungen** (Badge)
-- **Titelbild** (falls konfiguriert)
+Im Portal findest du je nach Einrichtung eine Beschreibung, Ansprechpersonen und **Wissensartikel**. Suche nach einem Begriff und wähle **Lesen**. Für dich freigegebene Artikel findest du auch über die globale Suche. Mehr dazu unter [CIRS einrichten und betreiben]({{< ref "07-cirs" >}}).
 
-> **💡 Tipp:** Meldekreise werden nach Reihenfolge sortiert, die vom Administrator festgelegt wurde. Häufig genutzte Meldekreise erscheinen meist zuerst.
+> **💡 Tipp:** Meldekreise werden nach Reihenfolge sortiert, die von der Administration festgelegt wurde. Häufig genutzte Meldekreise erscheinen meist zuerst.
 
 ### Schnellzugriffe
 
 Im oberen Bereich findest du praktische Schnellzugriffe:
 
-- **Meine Meldungen**: Alle Meldungen, die du erstellt hast
+- **Eingereicht von mir** zeigt deine eigenen Meldungen, soweit du sie lesen darfst.
 - **Mir zugewiesen**: Alle Meldungen, für die du als zuständige Person eingetragen bist
 - **Alle Meldungen**: Komplette Übersicht aller Meldungen (falls berechtigt)
 
@@ -74,7 +71,7 @@ Im oberen Bereich findest du praktische Schnellzugriffe:
 
 1. Navigiere zum Meldungen-Dashboard
 2. Klicke auf den gewünschten Meldekreis
-3. Klicke auf den Button **"Neue Meldung"** (grüner Button mit Plus-Icon)
+3. Wähle im Portal **Meldung erfassen** oder im Kanban **+ Meldung**. Bei mehreren Formularen wählst du den passenden Eintrag.
 
 **Schritt 2: Meldungsformular ausfüllen**
 
@@ -102,10 +99,8 @@ Wenn vom Meldekreis vorgesehen:
 **Schritt 4: Meldung absenden**
 
 1. Prüfe deine Eingaben
-2. Klicke auf **"Speichern"**
-3. Du erhältst eine Bestätigung und siehst deine neue Meldung
-
-> **💡 Tipp:** Nach dem Erstellen erhältst du automatisch eine Meldungsnummer (z.B. #1 oder BUG-001), die du zur Nachverfolgung verwenden kannst.
+2. Wähle je nach Formular **Hinzufügen** oder **Speichern**.
+3. Prüfe die Bestätigung. Bei einer anonymen oder geheimen Meldung kannst du eine Dankesseite sehen, ohne anschliessend Zugriff auf den Fall zu haben.
 
 ### Schnellerfassung
 
@@ -113,9 +108,7 @@ Für einfache Meldungen reichen oft nur diese Felder:
 
 1. **Titel** - Worum geht es?
 2. **Beschreibung** - Was genau ist passiert?
-3. **Speichern** klicken
-
-Alles andere kann später ergänzt werden.
+3. Prüfe alle Pflichtfelder und sende das Formular ab.
 
 ## Eigene Meldungen einsehen
 
@@ -124,12 +117,12 @@ Alles andere kann später ergänzt werden.
 Es gibt mehrere Wege, deine eigenen Meldungen zu finden:
 
 **Weg 1: Über den Schnellzugriff**
-1. Klicke im Dashboard auf **"Meine Meldungen"**
-2. Du siehst alle Meldungen, die du erstellt hast
+1. Wähle **Eingereicht von mir**.
+2. Wähle den passenden Status oder **Archiviert**. Geheime Meldungen erscheinen hier nie. Auch anonyme Meldungen aus dem Standardformular fehlen, weil sie keinem Konto zugeordnet sind.
 
 **Weg 2: Über den Meldekreis**
 1. Öffne den entsprechenden Meldekreis
-2. Deine Meldungen sind dort aufgelistet
+2. Wenn du Zugriff auf das Kanban hast, findest du dort die für dich sichtbaren Fälle.
 
 ### Meldungsdetails anzeigen
 
@@ -158,7 +151,7 @@ Meldungen durchlaufen verschiedene Status:
 
 ## Auf Meldungen antworten
 
-Auch als Ersteller kannst du auf deine Meldungen antworten:
+Auch wenn du die Meldung erstellt hast, kannst du darauf antworten:
 
 1. Öffne die Meldung
 2. Scrolle zum Kommentarbereich
@@ -182,7 +175,7 @@ Wenn du als **zuständige Person** für Meldungen eingetragen bist:
 - 🟡 **Orange**: Frist nähert sich
 - 🔴 **Rot**: Frist überschritten
 
-## Best Practices für Einsteiger
+## Best Practices für den Einstieg
 
 ### ✅ Empfehlungen
 
