@@ -1028,6 +1028,16 @@ main {
     bottom: 0;
 }
 
+/* Rechts Platz für die feststehende Hilfe lassen. */
+@media only screen and (max-width: 992px) {
+    .page-footer .footer-content {
+        padding-right: 88px;
+    }
+    .page-footer .footer-content .footer-separator {
+        display: none;
+    }
+}
+
 .page-footer p,
 .page-footer .footer-content {
     margin: 0;
