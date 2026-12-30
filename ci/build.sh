@@ -13,6 +13,7 @@ if [[ -e public || -L public ]]; then
 fi
 hugo version | grep -F 'v0.147.0-' | grep -F '+extended'
 export HUGO_ENV=production HUGO_ENVIRONMENT=production
+python3 ci/handbuch_daten.py
 hugo --minify --baseURL "$url"
 test -d public && test ! -L public
 test -s public/index.html
@@ -26,4 +27,5 @@ if [[ $1 == release ]] && grep -rEl --include='*.html' 'https?://(localhost|127\
   echo "Lokaler Vorschaulink im Release." >&2
   exit 1
 fi
+python3 ci/check_seo.py "$url"
 echo "Geprüft für $url"

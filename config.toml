@@ -87,7 +87,13 @@ title = "ELIZA Benutzerhandbuch"
 
 # Search & SEO Outputs
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "LLMS"]
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
 
 # Sitemap für Suchmaschinen
 [sitemap]

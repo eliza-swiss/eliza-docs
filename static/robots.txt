@@ -8,6 +8,9 @@ Allow: /
 Sitemap: https://docs.eliza.swiss/sitemap.xml
 
 # Spezifische KI-Crawler erlauben
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 

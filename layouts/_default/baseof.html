@@ -3,28 +3,45 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{ .Description | default .Site.Params.description }}">
+    {{- $anleitung := and .IsPage (eq .Section "docs") -}}
+    {{- $titel := .Title -}}
+    {{- $beschreibung := .Description | default .Site.Params.description -}}
+    {{- if $anleitung -}}
+        {{- $titel = printf "%s – %s" .Title .Parent.Title -}}
+        {{- if not .Description -}}
+            {{- $einleitung := .Plain | strings.TrimPrefix .Title | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+            {{- with $einleitung }}{{ $beschreibung = . | truncate 155 }}{{ end -}}
+        {{- end -}}
+    {{- end }}
+    <meta name="description" content="{{ $beschreibung }}">
     <meta name="author" content="{{ .Site.Params.author }}">
     <meta name="robots" content="index, follow">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ .Permalink }}">
 
-    <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <title>{{ $titel }}{{ if ne $titel .Site.Title }} | {{ .Site.Title }}{{ end }}</title>
 
     <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ if $anleitung }}article{{ else }}website{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
-    <meta property="og:title" content="{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
-    <meta property="og:description" content="{{ .Description | default .Site.Params.description }}">
+    <meta property="og:title" content="{{ $titel }}{{ if ne $titel .Site.Title }} | {{ .Site.Title }}{{ end }}">
+    <meta property="og:description" content="{{ $beschreibung }}">
     <meta property="og:image" content="{{ .Site.BaseURL }}images/eliza-docs-social.png">
     <meta property="og:locale" content="de_CH">
     <meta property="og:site_name" content="{{ .Site.Title }}">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
-    <meta name="twitter:description" content="{{ .Description | default .Site.Params.description }}">
+    <meta name="twitter:title" content="{{ $titel }}{{ if ne $titel .Site.Title }} | {{ .Site.Title }}{{ end }}">
+    <meta name="twitter:description" content="{{ $beschreibung }}">
+
+    {{ if $anleitung }}
+        {{ $artikel := dict "@context" "https://schema.org" "@type" "TechArticle" "headline" .Title "articleSection" .Parent.Title "url" .Permalink "inLanguage" .Site.LanguageCode "description" $beschreibung "author" (dict "@type" "Organization" "name" .Site.Params.author) }}
+        {{ $datum := partial "aenderungsdatum.html" . }}
+        {{ if not $datum.IsZero }}{{ $artikel = merge $artikel (dict "dateModified" ($datum.Format "2006-01-02T15:04:05-07:00")) }}{{ end }}
+        <script type="application/ld+json">{{ $artikel | jsonify | safeJS }}</script>
+    {{ end }}
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">

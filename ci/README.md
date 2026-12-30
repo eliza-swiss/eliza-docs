@@ -20,6 +20,14 @@ python3 -m http.server 18082 --bind 127.0.0.1
 
 Ein Sync oder Push auf `main` baut und prüft das Handbuch. Die Veröffentlichung wird separat über **Actions → Handbuch für Exoscale → Run workflow** auf `main` mit der aktivierten Option zum Veröffentlichen gestartet. Nach Kontrolle des Commits die Umgebung freigeben. Der Upload verwendet das geprüfte Artefakt desselben Laufs. Bei einem Fehler nach dem Linkwechsel den Live-Stand prüfen.
 
+## Sitemap und Suchdienste
+
+Der Build braucht Python 3.10 oder neuer und die vollständige Git-Historie. Vor einem direkten Aufruf von `hugo server` einmal `python3 ci/handbuch_daten.py` ausführen. Nach einem Sync wiederholen. Für Handbuchseiten ohne explizites `lastmod` gilt die letzte Änderung der jeweiligen Datei im Handbuch-Repository. Das Datum beschreibt bei synchronisierten Artikeln den Sync der Änderung. Der Build prüft Sitemap, Änderungsdaten, Artikeldaten und die Links in `llms.txt`.
+
+Passende Anleitungen stehen in `data/querverweise.yaml`. Quelle und Ziel sind Hugo-Seitenpfade ohne Dateiendung. Die synchronisierten Markdown-Dateien bleiben unverändert.
+
+Vor dem ersten Wechsel auf die kleinere Sitemap die Überwachung auf den Wegfall der Tag- und Kategorienlisten vorbereiten. Nach der Veröffentlichung die [öffentliche Sitemap](https://docs.eliza.swiss/sitemap.xml) prüfen und einmalig mit einem Inhaberkonto in der [Google Search Console](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Aeliza.swiss) erneut einreichen. Beim nächsten Abruf den Lesestatus und die Zahl der erkannten Seiten prüfen.
+
 ## Einrichtung durch den Betrieb
 
 - Für die GitHub-Umgebung `production` ausschliesslich den Branch `main` zulassen und eine Freigabe einrichten. Den Branch gegen unkontrollierte Änderungen schützen.

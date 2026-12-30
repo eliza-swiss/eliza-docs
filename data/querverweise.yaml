@@ -1,0 +1,74 @@
+# Hugo-Seitenpfade ohne Dateiendung. Die öffentlichen URLs ermittelt Hugo beim Build.
+/docs/businesscontext/04-best-practices:
+  - ziel: /docs/businesscontext/03-arbeitsablauf
+    text: Den Kontext der Organisation erfassen und regelmässig überprüfen
+  - ziel: /docs/businesscontext/05-berechtigungen
+    text: Berechtigungen für die Arbeit am Organisationskontext vergeben
+
+/docs/core/01-erste-schritte:
+  - ziel: /docs/core/07-allgemeine-einstellungen
+    text: Standardsprache und Währung für alle Benutzer festlegen
+
+/docs/core/02-benutzer-verwalten:
+  - ziel: /docs/organisation/02-mitarbeitende
+    text: Personalien und Anstellungsdaten von Mitarbeitenden bearbeiten
+
+/docs/core/12-cmi-verweise:
+  - ziel: /docs/core/13-texteditor
+    text: Links und Bilder im Texteditor einfügen
+
+/docs/crm/02-kontakte-verwalten:
+  - ziel: /docs/crm/04-beteiligungen
+    text: Kontakten eine Rolle in einem Projekt oder Vertrag zuweisen
+  - ziel: /docs/crm/06-berechtigungskonzept
+    text: Prüfen, wer Kontakte sehen und bearbeiten darf
+
+/docs/dashboard/02-dashboard-uebersicht:
+  - ziel: /docs/dashboard/01-erste-schritte
+    text: Erste Schritte im Dashboard
+  - ziel: /docs/dashboard/05-tipps-tricks
+    text: Fehlende Widgets wieder anzeigen und das Dashboard anpassen
+
+/docs/dashboard/03-favoriten:
+  - ziel: /docs/dashboard/08-zentrale-vorgaben
+    text: Favoriten und Shortcuts für eine Gruppe vorgeben
+
+/docs/dms/02-dokumente-erstellen:
+  - ziel: /docs/dms/15-bearbeitung-am-desktop
+    text: Entwürfe und Arbeitskopien am Computer bearbeiten
+  - ziel: /docs/dms/07-berechtigungen
+    text: Zugriffsrechte für Ordner und Dokumente festlegen
+
+/docs/forms/10-ai-formularerstellung:
+  - ziel: /docs/bot
+    text: Überblick über den KI-Assistenten und seine Funktionen
+
+/docs/ims/02-managementsysteme:
+  - ziel: /docs/ims/06-iso45001-beispiel
+    text: Praxisbeispiel zur Arbeitssicherheit nach ISO 45001
+
+/docs/kpi/01-erste-schritte:
+  - ziel: /docs/kpi/06-beispiele-kennzahlen
+    text: Beispiele für Kennzahlen aus verschiedenen Branchen
+  - ziel: /docs/kpi/03-messungen
+    text: Messwerte erfassen, bewerten und aus Excel importieren
+
+/docs/organisation/01-erste-schritte:
+  - ziel: /docs/organisation/04-funktionen-skills
+    text: Mitarbeitenden Funktionen und Skills zuweisen
+
+/docs/projects/07-kostenstellen-zeitbudget:
+  - ziel: /docs/projects/12-integrationen
+    text: Projekte mit der Zeiterfassung verknüpfen
+
+/docs/standards/03-kapitel-erfuellung:
+  - ziel: /docs/standards/02-normen-verwalten
+    text: Eine Norm anlegen und einer Kategorie zuordnen
+
+/docs/standards/08-iso9001-umsetzung:
+  - ziel: /docs/standards/09-iso21001-umsetzung
+    text: ISO 21001 für Bildungsorganisationen umsetzen
+
+/docs/timetracker/03-arbeitszeit-erfassen:
+  - ziel: /docs/timetracker/02-anstellungsverhaeltnis
+    text: Sollstunden im Anstellungsverhältnis prüfen

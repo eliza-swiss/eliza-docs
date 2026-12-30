@@ -1,0 +1,17 @@
+# ELIZA Benutzerhandbuch
+
+> Offizielle deutschsprachige Anleitungen für ELIZA. Die folgenden Links führen zu den öffentlich zugänglichen Modulübersichten und den einzelnen Arbeitsschritten.
+
+## Einstieg
+
+- [Handbuch]({{ .Site.Home.Permalink }})
+- [Alle Module]({{ (.Site.GetPage "/docs").Permalink }})
+- [Produktneuigkeiten]({{ (.Site.GetPage "/whatsnew").Permalink }})
+{{ range (.Site.GetPage "/docs").Sections.ByTitle }}
+## {{ .Title | plainify | htmlUnescape }}
+
+- [Übersicht zu {{ .Title | plainify | htmlUnescape }}]({{ .Permalink }}){{ with .Description }}: {{ . | plainify | htmlUnescape }}{{ end }}
+{{- range .RegularPages.ByWeight }}
+- [{{ .Title | plainify | htmlUnescape }}]({{ .Permalink }})
+{{- end }}
+{{ end -}}

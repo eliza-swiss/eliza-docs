@@ -1,0 +1,17 @@
+{{- $links := slice -}}
+{{- range index .Site.Data.querverweise .Path -}}
+    {{- $text := .text -}}
+    {{- with $.Site.GetPage .ziel -}}
+        {{- $links = $links | append (dict "url" .RelPermalink "text" $text) -}}
+    {{- end -}}
+{{- end -}}
+{{- with $links }}
+<section aria-labelledby="passende-anleitungen">
+    <h2 id="passende-anleitungen">Passende Anleitungen</h2>
+    <ul>
+        {{ range . }}
+            <li><a href="{{ .url }}">{{ .text }}</a></li>
+        {{ end }}
+    </ul>
+</section>
+{{- end -}}

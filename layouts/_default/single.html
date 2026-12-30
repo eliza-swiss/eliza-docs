@@ -6,21 +6,25 @@
             <div class="card">
                 <div class="card-content">
                     <!-- Breadcrumbs -->
-                    <nav class="breadcrumbs-nav">
+                    <nav class="breadcrumbs-nav" aria-label="Navigationspfad">
                         <div class="nav-wrapper">
                             <div class="breadcrumb-wrapper">
                                 {{ range .Ancestors.Reverse }}
                                     <a href="{{ .RelPermalink }}" class="breadcrumb">{{ .Title }}</a>
                                 {{ end }}
-                                <span class="breadcrumb active">{{ .Title }}</span>
+                                <span class="breadcrumb active" aria-current="page">{{ .Title }}</span>
                             </div>
                         </div>
                     </nav>
 
-                    <!-- Content -->
-                    <div class="docs-content">
+                    <article class="docs-content" aria-label="{{ .Title }}">
+                        {{/* Einige synchronisierte Anleitungen beginnen direkt mit einer H2. */}}
+                        {{ if not (findRE `<h1[ >]` .Content 1) }}
+                            <h1>{{ .Title }}</h1>
+                        {{ end }}
                         {{ .Content }}
-                    </div>
+                        {{ partial "querverweise.html" . }}
+                    </article>
 
                     <!-- Tags -->
                     {{ if .Params.tags }}
@@ -32,12 +36,12 @@
                     {{ end }}
 
                     <!-- Navigation -->
-                    <div class="docs-navigation">
+                    <div class="docs-navigation" role="navigation" aria-label="Weitere Kapitel im Modul">
                         <div class="row">
                             <div class="col s6">
                                 {{ with .PrevInSection }}
                                     <a href="{{ .RelPermalink }}" class="btn-flat waves-effect">
-                                        <i class="material-icons left">chevron_left</i>
+                                        <i class="material-icons left" aria-hidden="true">chevron_left</i>
                                         {{ .Title | truncate 30 }}
                                     </a>
                                 {{ end }}
@@ -46,7 +50,7 @@
                                 {{ with .NextInSection }}
                                     <a href="{{ .RelPermalink }}" class="btn-flat waves-effect">
                                         {{ .Title | truncate 30 }}
-                                        <i class="material-icons right">chevron_right</i>
+                                        <i class="material-icons right" aria-hidden="true">chevron_right</i>
                                     </a>
                                 {{ end }}
                             </div>
@@ -56,14 +60,14 @@
             </div>
 
             <!-- Bottom Quick Navigation -->
-            <div class="bottom-nav-wrapper">
+            <div class="bottom-nav-wrapper" role="navigation" aria-label="Zurück zum Seitenanfang oder Modul">
                 <a href="#" class="btn waves-effect waves-light eliza-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
-                    <i class="material-icons left">home</i>
+                    <i class="material-icons left" aria-hidden="true">home</i>
                     Zum Anfang
                 </a>
                 {{ with .Parent }}
                 <a href="{{ .RelPermalink }}" class="btn-flat waves-effect">
-                    <i class="material-icons left">arrow_back</i>
+                    <i class="material-icons left" aria-hidden="true">arrow_back</i>
                     Zurück zum Modul
                 </a>
                 {{ end }}
@@ -71,12 +75,12 @@
         </div>
 
         <!-- Table of Contents (Desktop) -->
-        <div class="col l3 hide-on-med-and-down">
+        <aside class="col l3 hide-on-med-and-down" aria-label="Inhaltsverzeichnis">
             <div class="toc-wrapper">
                 <!-- Inhaltsverzeichnis -->
                 <div class="toc-card">
                     <div class="toc-header">
-                        <i class="material-icons">format_list_bulleted</i>
+                        <i class="material-icons" aria-hidden="true">format_list_bulleted</i>
                         <span>Inhaltsverzeichnis</span>
                     </div>
                     <div class="toc-content">
@@ -85,7 +89,7 @@
                 </div>
 
             </div>
-        </div>
+        </aside>
     </div>
 </div>
 {{ end }}
