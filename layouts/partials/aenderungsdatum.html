@@ -1,0 +1,7 @@
+{{- $datum := .Lastmod -}}
+{{- if and (eq .Section "docs") .File .Site.Data.handbuchdaten (not .Params.lastmod) -}}
+    {{- with index .Site.Data.handbuchdaten .File.Path -}}
+        {{- $datum = time.AsTime . -}}
+    {{- end -}}
+{{- end -}}
+{{- return $datum -}}
